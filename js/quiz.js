@@ -20,7 +20,9 @@
 
   /* Arma un quiz dentro de "contenedor".
      preguntas: [{ p, ops: [...], ok: índice correcto, exp: explicación }]
-     opciones: { id, alTerminar(aciertos, total, falladas) } */
+     opciones: { id, alTerminar(aciertos, total, falladas), alResponder(respondidas, aciertos, total),
+                 nuevas() -> preguntas para "Volver a intentar" }
+     Si una pregunta trae "temaNombre", se muestra junto a su número (quiz general). */
   function montar(contenedor, preguntas, opciones) {
     opciones = opciones || {};
     const id = opciones.id || "quiz";
@@ -36,7 +38,7 @@
     preguntas.forEach(function (q, k) {
       const fs = A2.el("fieldset", { class: "pregunta" });
       const leyenda = A2.el("legend");
-      leyenda.append(A2.el("span", { class: "pregunta__num", text: "Pregunta " + (k + 1) + " de " + preguntas.length }));
+      leyenda.append(A2.el("span", { class: "pregunta__num", text: "Pregunta " + (k + 1) + " de " + preguntas.length + (q.temaNombre ? " (" + q.temaNombre + ")" : "") }));
       leyenda.append(A2.el("span", { html: q.p }));
       fs.append(leyenda);
 
@@ -71,6 +73,7 @@
         respondidas++;
         if (bien) aciertos++;
         else falladas.push(q);
+        if (opciones.alResponder) opciones.alResponder(respondidas, aciertos, preguntas.length);
         actualizar();
       });
 

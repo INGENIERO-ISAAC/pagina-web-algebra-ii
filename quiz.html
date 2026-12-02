@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz general | Álgebra II</title>
+  <meta name="description" content="Quiz general de Álgebra II: 20 preguntas al azar de los seis temas, con nota sobre 100, resultado por tema y repaso de las preguntas falladas.">
+  <link rel="icon" type="image/png" href="img/logo-unifranz.png">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/auto-render.min.js"></script>
+  <script defer src="js/comun.js"></script>
+  <script defer src="js/preguntas.js"></script>
+  <script defer src="js/quiz.js"></script>
+  <script defer src="js/quiz-general.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <a class="cabecera__marca" href="index.html" aria-label="Inicio: Álgebra II, Unifranz">
+        <img src="img/logo-unifranz.png" alt="Unifranz" width="118" height="51">
+        <span class="cabecera__materia">Álgebra II</span>
+      </a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="temas/tema-1-errores.html">1 Errores</a>
+        <a href="temas/tema-2-no-lineales.html">2 No lineales</a>
+        <a href="temas/tema-3-sistemas.html">3 Sistemas</a>
+        <a href="temas/tema-4-matrices.html">4 Matrices</a>
+        <a href="temas/tema-5-interpolacion.html">5 Interpolación</a>
+        <a href="temas/tema-6-programacion-lineal.html">6 Prog. lineal</a>
+        <a href="quiz.html" aria-current="page">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="qg">
+    <div class="hoja tema-cabecera">
+      <p class="nota-mano">Quiz general</p>
+      <h1>¿Cuánto aprendiste en Álgebra II?</h1>
+      <p>Veinte preguntas al azar de los seis temas. Al responder cada una verás si es correcta y por qué. Al final tendrás tu nota sobre 100, cómo te fue en cada tema y un repaso de las que fallaste.</p>
+    </div>
+
+    <div class="qg-zona" id="qg-zona">
+      <section class="qg-inicio quiz" id="qg-inicio" aria-labelledby="qg-inicio-titulo">
+        <h2 id="qg-inicio-titulo">Antes de empezar</h2>
+        <ul>
+          <li>Salen 3 preguntas de cada tema y 2 más al azar, elegidas de un banco de <span id="qg-banco">48</span>.</li>
+          <li>Cada vez que hagas el quiz, las preguntas y el orden de las opciones cambian.</li>
+          <li>Ten a mano papel y lápiz: algunas preguntas piden hacer una cuenta corta.</li>
+          <li>Tu mejor nota se guarda solo en este navegador.</li>
+        </ul>
+        <p id="qg-mejor" class="qg-mejor"></p>
+        <button type="button" class="boton" id="qg-empezar">Empezar el quiz</button>
+      </section>
+
+      <div class="qg-progreso" id="qg-progreso" role="progressbar" aria-label="Avance del quiz" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" hidden>
+        <p id="qg-modo" class="qg-progreso__modo"></p>
+        <div class="qg-progreso__pista"><div class="qg-progreso__barra" id="qg-barra"></div></div>
+        <p id="qg-progreso-texto" class="qg-progreso__texto"></p>
+      </div>
+
+      <div class="quiz" id="qg-quiz" hidden></div>
+
+      <section class="qg-resultado quiz" id="qg-resultado" aria-live="polite" hidden></section>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__fila">
+      <p>Álgebra II, Unifranz. Trabajo grupal del 2do semestre de Ingeniería de Sistemas, 2026.</p>
+      <p>Hecho con HTML, CSS y JavaScript. Fórmulas con <a href="https://katex.org" rel="noopener">KaTeX</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

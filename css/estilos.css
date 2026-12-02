@@ -600,3 +600,24 @@ code {
 .paso .lienzo { margin: 0.5rem 0; }
 @media (max-width: 480px) { .lienzo--alto { height: 340px; } .pl-fila .boton { margin-left: 0; } }
 #pl-form .ejemplos { margin-bottom: 1rem; }
+
+/* ===== Quiz general (quiz.html) ===== */
+.qg-zona { max-width: 860px; margin: 0 auto 3rem; padding: 0 1.25rem; }
+.qg-inicio h2, .qg-resultado h2 { margin-top: 0; }
+.qg-mejor { font-weight: 600; color: var(--naranja-tinta); }
+.qg-progreso { position: sticky; top: 72px; z-index: 5; background: var(--papel); border: 2px solid var(--grafito); border-radius: var(--radio); padding: 0.6rem 1rem; margin: 1.5rem 0 0; }
+.qg-progreso p { margin: 0; }
+.qg-progreso__modo { font: 700 var(--t-s) var(--f-titulo); }
+.qg-progreso__pista { height: 10px; background: var(--cuadricula); border-radius: 5px; overflow: hidden; margin: 0.45rem 0; }
+.qg-progreso__barra { height: 100%; width: 0; background: var(--naranja); transition: width 0.3s ease; }
+.qg-progreso__texto { font-size: var(--t-s); color: var(--grafito-suave); }
+.qg-nota { font: 800 1.4rem var(--f-titulo); margin: 0.25rem 0 0.5rem; }
+.qg-nota span { font-size: 4rem; line-height: 1; color: var(--naranja-tinta); }
+.qg-falladas { padding-left: 1.4rem; }
+.qg-falladas li { border-top: 1px solid var(--borde); padding: 0.9rem 0 0.2rem; }
+.qg-falladas p { margin: 0 0 0.45rem; }
+.qg-falladas__tema { font: 700 var(--t-s) var(--f-titulo); color: var(--naranja-tinta); }
+.qg-falladas__ok { background: var(--bien-suave); color: #1F5A22; padding: 0.4rem 0.7rem; border-radius: var(--radio); }
+.qg-acciones { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+@media (prefers-reduced-motion: reduce) { .qg-progreso__barra { transition: none; } }
+@media (max-width: 480px) { .qg-zona { padding: 0 0.75rem; } .qg-progreso { top: 64px; } .qg-nota span { font-size: 3.2rem; } }
