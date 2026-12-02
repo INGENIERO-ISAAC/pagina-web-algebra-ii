@@ -583,3 +583,20 @@ code {
 /* Tabla de diferencias divididas: coeficientes de Newton resaltados */
 .tabla td.celda-b { background: var(--naranja-suave); font-weight: 700; box-shadow: inset 0 0 0 2px var(--naranja); }
 #pi-grafica { margin-top: 1rem; }
+
+/* Calculadora de programación lineal (Tema 6) */
+.pl-objetivo { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1rem; margin-bottom: 1rem; }
+.pl-objetivo .campo { width: 9.5rem; }
+.pl-z { font: 700 var(--t-m) var(--f-titulo); padding-bottom: 0.55rem; }
+.pl-restricciones { display: grid; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.pl-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; padding: 0.5rem 0.6rem; background: var(--papel); border: 1px solid var(--cuadricula); border-radius: 8px; }
+.pl-fila input, .pl-fila select { width: 4.6rem; padding: 0.4rem 0.45rem; border: 2px solid var(--cuadricula); border-radius: 6px; font: 1rem Consolas, "Cascadia Mono", monospace; background: #fff; text-align: center; }
+.pl-fila select { width: auto; font-family: inherit; }
+.pl-fila input:focus, .pl-fila select:focus { border-color: var(--grafito); outline: none; box-shadow: 0 0 0 3px var(--naranja-suave); }
+.pl-fila input[aria-invalid="true"] { border-color: var(--mal); }
+.pl-nombre { font: 700 var(--t-s) var(--f-titulo); color: var(--naranja-tinta); min-width: 1.8rem; }
+.pl-fila .boton { margin-left: auto; }
+.lienzo--alto { height: 420px; }
+.paso .lienzo { margin: 0.5rem 0; }
+@media (max-width: 480px) { .lienzo--alto { height: 340px; } .pl-fila .boton { margin-left: 0; } }
+#pl-form .ejemplos { margin-bottom: 1rem; }

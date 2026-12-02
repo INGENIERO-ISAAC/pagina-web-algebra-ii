@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tema 6: Programación lineal | Álgebra II</title>
+  <meta name="description" content="Modelos lineales: programación lineal con dos variables por el método gráfico, con ejercicios resueltos, calculadora con gráfica de la región factible y quiz.">
+  <link rel="icon" type="image/png" href="../img/logo-unifranz.png">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script defer src="../vendor/katex/katex.min.js"></script>
+  <script defer src="../vendor/katex/auto-render.min.js"></script>
+  <script defer src="../js/comun.js"></script>
+  <script defer src="../js/grafica.js"></script>
+  <script defer src="../js/preguntas.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/calc-programacion.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <a class="cabecera__marca" href="../index.html" aria-label="Inicio: Álgebra II, Unifranz">
+        <img src="../img/logo-unifranz.png" alt="Unifranz" width="118" height="51">
+        <span class="cabecera__materia">Álgebra II</span>
+      </a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="tema-1-errores.html">1 Errores</a>
+        <a href="tema-2-no-lineales.html">2 No lineales</a>
+        <a href="tema-3-sistemas.html">3 Sistemas</a>
+        <a href="tema-4-matrices.html">4 Matrices</a>
+        <a href="tema-5-interpolacion.html">5 Interpolación</a>
+        <a href="tema-6-programacion-lineal.html" aria-current="page">6 Prog. lineal</a>
+        <a href="../quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hoja tema-cabecera">
+    <p class="nota-mano">Tema 6</p>
+    <h1>Modelos lineales: programación lineal</h1>
+    <p>Una fábrica quiere ganar lo más posible, pero tiene horas de trabajo limitadas. Una empresa quiere gastar lo menos posible, pero debe cumplir con sus pedidos. La programación lineal busca la <strong>mejor decisión posible</strong> respetando los límites, y con dos variables se resuelve dibujando.</p>
+  </div>
+
+  <div class="tema-layout">
+    <nav class="indice" aria-label="Secciones del tema">
+      <details open>
+        <summary>En este tema</summary>
+        <ol data-indice></ol>
+      </details>
+    </nav>
+
+    <main class="contenido" id="contenido">
+
+      <!-- ================= Conceptos ================= -->
+      <section id="conceptos">
+        <h2 data-corto="¿Qué es?">¿Qué es la programación lineal?</h2>
+        <p>Es un método para <strong>optimizar</strong> (maximizar o minimizar) algo cuando los recursos son limitados y todo se puede escribir con ecuaciones lineales. "Programación" aquí significa <em>planificación</em>, no escribir código.</p>
+        <div class="tabla-envoltura">
+          <table class="tabla tabla--texto">
+            <thead><tr><th>Parte del modelo</th><th>Qué es</th><th>Ejemplo</th></tr></thead>
+            <tbody>
+              <tr><td>Variables de decisión</td><td>Lo que tú decides</td><td>$x_1$ = computadoras del modelo A</td></tr>
+              <tr><td>Función objetivo $Z$</td><td>Lo que quieres maximizar o minimizar</td><td>$\max Z = 150x_1 + 220x_2$ (ganancia)</td></tr>
+              <tr><td>Restricciones</td><td>Los límites de los recursos, como desigualdades</td><td>$2x_1 + 3x_2 \le 600$ (horas)</td></tr>
+              <tr><td>No negatividad</td><td>No se puede fabricar una cantidad negativa</td><td>$x_1,\ x_2 \ge 0$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>Región factible:</strong> todos los puntos que cumplen <em>todas</em> las restricciones a la vez. Son las decisiones posibles.</li>
+          <li><strong>Vértices:</strong> las esquinas de la región factible.</li>
+          <li><strong>Solución óptima:</strong> el punto de la región factible que da el mejor valor de $Z$.</li>
+        </ul>
+        <div class="idea">
+          <p><strong>La idea clave:</strong> si existe solución óptima, siempre está en un <strong>vértice</strong> de la región factible. Por eso no hay que probar infinitos puntos: basta con evaluar $Z$ en las esquinas.</p>
+        </div>
+      </section>
+
+      <!-- ================= Método gráfico ================= -->
+      <section id="metodo">
+        <h2 data-corto="Método gráfico">El método gráfico, paso a paso</h2>
+        <p>Sirve cuando hay <strong>dos</strong> variables, porque se puede dibujar en el plano $x_1$–$x_2$.</p>
+        <ol class="receta">
+          <li><strong>Variables:</strong> define qué representan $x_1$ y $x_2$.</li>
+          <li><strong>Función objetivo:</strong> escribe $Z$ y si se maximiza o minimiza.</li>
+          <li><strong>Restricciones:</strong> escribe cada límite como desigualdad, más $x_1, x_2 \ge 0$.</li>
+          <li><strong>Rectas:</strong> cambia cada $\le$ o $\ge$ por $=$ y halla dónde corta los ejes (pon $x_1 = 0$ y luego $x_2 = 0$).</li>
+          <li><strong>Lado correcto:</strong> prueba el origen $(0;\ 0)$ en la desigualdad. Si se cumple, la región va hacia el origen; si no, hacia el otro lado.</li>
+          <li><strong>Región factible:</strong> sombrea la zona que cumple todas las restricciones.</li>
+          <li><strong>Vértices:</strong> calcula las esquinas resolviendo el sistema de las dos rectas que se cortan ahí.</li>
+          <li><strong>Evalúa $Z$</strong> en cada vértice y elige el mayor (máximo) o el menor (mínimo).</li>
+        </ol>
+      </section>
+
+      <!-- ================= Ejercicio 1 ================= -->
+      <section id="ejemplo-max">
+        <h2 data-corto="Ejemplo: maximizar">Ejemplo: maximizar la ganancia</h2>
+        <article class="ejercicio" aria-labelledby="ej1-t">
+          <h3 class="ejercicio__titulo" id="ej1-t">Ejercicio 1: fábrica de computadoras</h3>
+          <p>Una empresa arma dos modelos de computadora. Con los datos de la tabla, ¿cuántas de cada modelo debe armar por semana para ganar lo más posible?</p>
+          <div class="tabla-envoltura">
+            <table class="tabla tabla--texto">
+              <thead><tr><th>Proceso</th><th>Modelo A ($x_1$)</th><th>Modelo B ($x_2$)</th><th>Disponible por semana</th></tr></thead>
+              <tbody>
+                <tr><td>Ensamblaje</td><td>2 horas</td><td>3 horas</td><td>600 horas</td></tr>
+                <tr><td>Configuración de software</td><td>1 hora</td><td>2 horas</td><td>400 horas</td></tr>
+                <tr><td>Contrato mínimo</td><td>—</td><td>1</td><td>al menos 100 del modelo B</td></tr>
+                <tr><td>Ganancia por unidad</td><td>150 Bs</td><td>220 Bs</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ejercicio__fuente">Ejercicio 3 de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Variables de decisión</span>
+              <p>$x_1$ = número de computadoras del modelo A; $\ x_2$ = número de computadoras del modelo B.</p>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Función objetivo (ganancia total)</span>
+              $$\max Z = 150x_1 + 220x_2$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Restricciones</span>
+              $$\begin{array}{ll} R_1 \text{ (ensamblaje)}: & 2x_1 + 3x_2 \le 600 \\ R_2 \text{ (software)}: & x_1 + 2x_2 \le 400 \\ R_3 \text{ (contrato)}: & x_2 \ge 100 \\ & x_1,\ x_2 \ge 0 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Rectas, cortes con los ejes y prueba del origen</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>Recta</th><th>Si $x_1 = 0$</th><th>Si $x_2 = 0$</th><th>Prueba con $(0;\ 0)$</th></tr></thead>
+                  <tbody>
+                    <tr><td>$2x_1 + 3x_2 = 600$</td><td>$(0;\ 200)$</td><td>$(300;\ 0)$</td><td>$0 \le 600$: sí, hacia el origen</td></tr>
+                    <tr><td>$x_1 + 2x_2 = 400$</td><td>$(0;\ 200)$</td><td>$(400;\ 0)$</td><td>$0 \le 400$: sí, hacia el origen</td></tr>
+                    <tr><td>$x_2 = 100$</td><td>$(0;\ 100)$</td><td>recta horizontal</td><td>$0 \ge 100$: no, hacia arriba</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 5. Región factible (sombreada) y vértices</span>
+              <canvas class="lienzo" data-ejemplo-pl="clase" role="img" aria-label="Gráfica de las tres restricciones con la región factible: el triángulo de vértices A(0; 100), B(150; 100) y C(0; 200)"></canvas>
+              $$\begin{array}{l} A: \ x_1 = 0,\ x_2 = 100 \ \Rightarrow\ A(0;\ 100) \\[6pt] B: \ x_2 = 100 \text{ en } R_1: \ 2x_1 + 300 = 600 \ \Rightarrow\ x_1 = 150 \ \Rightarrow\ B(150;\ 100) \\[6pt] C: \ R_1 \text{ y } R_2: \ x_1 = 400 - 2x_2 \ \Rightarrow\ 2(400 - 2x_2) + 3x_2 = 600 \ \Rightarrow\ x_2 = 200,\ x_1 = 0 \ \Rightarrow\ C(0;\ 200) \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 6. Evaluar $Z$ en cada vértice</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>Vértice</th><th>$x_1$</th><th>$x_2$</th><th>$Z = 150x_1 + 220x_2$</th></tr></thead>
+                  <tbody>
+                    <tr><td>A</td><td>0</td><td>100</td><td>$150(0) + 220(100) = 22\,000$</td></tr>
+                    <tr class="destacada"><td>B</td><td>150</td><td>100</td><td>$150(150) + 220(100) = 44\,500$</td></tr>
+                    <tr><td>C</td><td>0</td><td>200</td><td>$150(0) + 220(200) = 44\,000$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 7. Verificación en B</span>
+              $$\begin{array}{l} \text{Ensamblaje}: \ 2(150) + 3(100) = 600 \le 600 \ \checkmark \ \text{(se usan todas las horas)} \\[4pt] \text{Software}: \ 150 + 2(100) = 350 \le 400 \ \checkmark \ \text{(sobran 50 horas)} \\[4pt] \text{Contrato}: \ x_2 = 100 \ge 100 \ \checkmark \end{array}$$
+            </div>
+            <p class="respuesta">150 computadoras del modelo A y 100 del modelo B, con una ganancia máxima de 44 500 Bs</p>
+            <p class="nota-mano nota-mano--naranja">En la tabla del cuaderno el encabezado dice Z = 150x₁ + 220x₁; el segundo término es 220x₂ (las cuentas sí lo usan bien).</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= Ejercicio 2 ================= -->
+      <section id="ejemplo-min">
+        <h2 data-corto="Ejemplo: minimizar">Ejemplo: minimizar el costo</h2>
+        <article class="ejercicio" aria-labelledby="ej2-t">
+          <h3 class="ejercicio__titulo" id="ej2-t">Ejercicio 2: alquiler de servidores</h3>
+          <p>Una empresa alquila servidores de dos tipos. El tipo 1 cuesta 2 (cientos de Bs por hora) y el tipo 2 cuesta 3. Necesita al menos 4 servidores en total, los del tipo 2 valen por 3 en capacidad y se requieren al menos 6 unidades de capacidad, y solo hay 5 servidores del tipo 1 disponibles. ¿Cuántos de cada tipo debe alquilar para gastar lo menos posible?</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Modelo</span>
+              $$\begin{array}{l} \min Z = 2x_1 + 3x_2 \\[4pt] R_1: \ x_1 + x_2 \ge 4 \\ R_2: \ x_1 + 3x_2 \ge 6 \\ R_3: \ x_1 \le 5 \\ x_1,\ x_2 \ge 0 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Rectas y lado correcto</span>
+              <p>$R_1$ corta en $(0;\ 4)$ y $(4;\ 0)$; con el origen, $0 \ge 4$ es falso, así que la región está <strong>lejos</strong> del origen. $R_2$ corta en $(0;\ 2)$ y $(6;\ 0)$; también va lejos del origen. $R_3$ es la recta vertical $x_1 = 5$ y la región va a su izquierda.</p>
+              <canvas class="lienzo" data-ejemplo-pl="minimo" role="img" aria-label="Gráfica de la región factible abierta hacia arriba, con vértices A(0; 4), B(3; 1) y C(5; 0,33)"></canvas>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Vértices</span>
+              $$\begin{array}{l} A: \ x_1 = 0 \text{ en } R_1 \ \Rightarrow\ A(0;\ 4) \\[6pt] B: \ R_1 \text{ y } R_2: \ (x_1 + 3x_2) - (x_1 + x_2) = 6 - 4 \ \Rightarrow\ x_2 = 1,\ x_1 = 3 \ \Rightarrow\ B(3;\ 1) \\[6pt] C: \ x_1 = 5 \text{ en } R_2: \ 5 + 3x_2 = 6 \ \Rightarrow\ x_2 = \frac{1}{3} \ \Rightarrow\ C\left(5;\ \frac{1}{3}\right) \end{array}$$
+              <p>La región es abierta hacia arriba, pero eso no importa al minimizar: subir solo aumenta el costo.</p>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Evaluar $Z$ y elegir el menor</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>Vértice</th><th>$Z = 2x_1 + 3x_2$</th></tr></thead>
+                  <tbody>
+                    <tr><td>$A(0;\ 4)$</td><td>$0 + 12 = 12$</td></tr>
+                    <tr class="destacada"><td>$B(3;\ 1)$</td><td>$6 + 3 = 9$</td></tr>
+                    <tr><td>$C\left(5;\ \frac{1}{3}\right)$</td><td>$10 + 1 = 11$</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="respuesta">3 servidores del tipo 1 y 1 del tipo 2, con un costo mínimo de 9 (900 Bs por hora)</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= Casos especiales ================= -->
+      <section id="casos">
+        <h2 data-corto="Casos especiales">Casos especiales</h2>
+        <div class="tabla-envoltura">
+          <table class="tabla tabla--texto">
+            <thead><tr><th>Caso</th><th>Cómo se reconoce</th><th>Ejemplo</th></tr></thead>
+            <tbody>
+              <tr><td>Solución múltiple</td><td>Dos vértices dan el mismo $Z$ óptimo: la recta de $Z$ es paralela a un borde, y todo ese borde es óptimo</td><td>$\max Z = 2x_1 + 4x_2$ con $x_1 + 2x_2 \le 8$, $x_1 \le 6$</td></tr>
+              <tr><td>No acotada</td><td>La región es abierta y $Z$ mejora sin límite al alejarse</td><td>$\max Z = x_1 + x_2$ con $x_1 - x_2 \le 2$, $x_2 \ge 1$</td></tr>
+              <tr><td>Sin solución (infactible)</td><td>Las restricciones se contradicen: no hay región factible</td><td>$x_1 + x_2 \le 2$ y $x_1 + x_2 \ge 5$</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Puedes ver cada caso dibujado con los botones de ejemplo de la calculadora.</p>
+        <aside class="ojo" aria-label="Errores comunes en programación lineal">
+          <p class="ojo__titulo">¡Ojo!</p>
+          <ul>
+            <li>No olvides $x_1, x_2 \ge 0$: la región siempre está en el primer cuadrante.</li>
+            <li>"Al menos" se escribe $\ge$ y "como máximo" o "no más de" se escribe $\le$.</li>
+            <li>Un vértice solo cuenta si cumple <strong>todas</strong> las restricciones. Un cruce de rectas fuera de la región no es vértice.</li>
+            <li>Al minimizar se elige el <strong>menor</strong> $Z$, no el mayor.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= Calculadora ================= -->
+      <section id="calculadora">
+        <h2 data-corto="Calculadora">Calculadora del método gráfico</h2>
+        <p>Escribe la función objetivo y hasta 5 restricciones. La calculadora dibuja la región factible, encuentra los vértices y elige el óptimo. Las condiciones $x_1, x_2 \ge 0$ se agregan solas.</p>
+
+        <div class="calc">
+          <form id="pl-form">
+            <div class="pl-objetivo">
+              <div class="campo campo--corto">
+                <label for="pl-tipo">Objetivo</label>
+                <select id="pl-tipo"><option value="max">Maximizar</option><option value="min">Minimizar</option></select>
+              </div>
+              <span class="pl-z" aria-hidden="true">Z =</span>
+              <div class="campo campo--corto">
+                <label for="pl-c1">Coeficiente de $x_1$</label>
+                <input id="pl-c1" inputmode="decimal" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="campo campo--corto">
+                <label for="pl-c2">Coeficiente de $x_2$</label>
+                <input id="pl-c2" inputmode="decimal" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <p class="calc__ayuda">Restricciones (cada una: coeficiente de $x_1$, coeficiente de $x_2$, signo y límite):</p>
+            <div id="pl-restricciones" class="pl-restricciones"></div>
+            <p><button type="button" class="boton boton--claro boton--chico" id="pl-agregar">Agregar restricción</button></p>
+            <div class="ejemplos">
+              <span>Cargar ejemplo:</span>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="clase">Computadoras (Ej. 1)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="minimo">Servidores (Ej. 2)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="multiple">Solución múltiple</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="noAcotada">No acotada</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="infactible">Sin solución</button>
+            </div>
+            <p><button class="boton" type="submit">Resolver</button></p>
+          </form>
+          <canvas class="lienzo lienzo--alto" id="pl-grafica" role="img" aria-label="Gráfica de las restricciones, la región factible sombreada, los vértices y la recta de Z en el óptimo"></canvas>
+          <div class="calc__resultado" id="pl-salida" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= Mini-quiz ================= -->
+      <section id="quiz">
+        <h2 data-corto="Mini-quiz">Mini-quiz: ¿cuánto aprendiste?</h2>
+        <p>Son 8 preguntas. Al elegir una respuesta verás al instante si es correcta y por qué.</p>
+        <div class="quiz" data-quiz="tema6"></div>
+      </section>
+
+      <nav class="nav-temas" aria-label="Navegación entre temas">
+        <a href="tema-5-interpolacion.html">Tema 5: Interpolación</a>
+        <a href="../quiz.html">Quiz general</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="pie">
+    <div class="pie__fila">
+      <p>Álgebra II, Unifranz. Trabajo grupal del 2do semestre de Ingeniería de Sistemas, 2026.</p>
+      <p>Hecho con HTML, CSS y JavaScript. Fórmulas con <a href="https://katex.org" rel="noopener">KaTeX</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

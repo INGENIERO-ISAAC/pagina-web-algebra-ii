@@ -334,3 +334,70 @@ window.PREGUNTAS.tema5 = [
     exp: "$P(25) = 0{,}01 \\cdot 625 + 3 = 6{,}25 + 3 = 9{,}25$."
   }
 ];
+
+/* ---------------- Tema 6: Programación lineal ---------------- */
+window.PREGUNTAS.tema6 = [
+  {
+    p: "En un problema de programación lineal, ¿qué es la función objetivo?",
+    ops: [
+      "La expresión que se quiere maximizar o minimizar, como la ganancia o el costo",
+      "La lista de recursos disponibles",
+      "El punto donde se cortan dos restricciones",
+      "La región sombreada de la gráfica"
+    ],
+    ok: 0,
+    exp: "La función objetivo $Z$ mide lo que nos interesa (ganancia, costo, tiempo). Las restricciones son los límites de los recursos."
+  },
+  {
+    p: "Una fábrica tiene 600 horas de ensamblaje. El modelo A usa 2 horas y el modelo B usa 3 horas. ¿Cuál es la restricción?",
+    ops: ["$2x_1 + 3x_2 \\le 600$", "$2x_1 + 3x_2 \\ge 600$", "$3x_1 + 2x_2 \\le 600$", "$x_1 + x_2 \\le 600$"],
+    ok: 0,
+    exp: "Las horas que se usan ($2$ por cada A y $3$ por cada B) no pueden pasar de las disponibles: $2x_1 + 3x_2 \\le 600$."
+  },
+  {
+    p: "¿Dónde corta la recta $2x_1 + 3x_2 = 600$ al eje $x_2$?",
+    ops: ["En $(0;\\ 200)$", "En $(300;\\ 0)$", "En $(0;\\ 300)$", "En $(200;\\ 0)$"],
+    ok: 0,
+    exp: "En el eje $x_2$ se cumple $x_1 = 0$: $3x_2 = 600 \\Rightarrow x_2 = 200$."
+  },
+  {
+    p: "Al probar el origen en $x_2 \\ge 100$ se obtiene $0 \\ge 100$, que es falso. ¿Qué significa?",
+    ops: [
+      "La región factible está del lado contrario al origen (arriba de la recta)",
+      "El problema no tiene solución",
+      "La región factible incluye al origen",
+      "Hay que cambiar el signo de la restricción"
+    ],
+    ok: 0,
+    exp: "Si el origen no cumple la desigualdad, se sombrea el otro lado de la recta: en este caso, los puntos con $x_2 \\ge 100$."
+  },
+  {
+    p: "¿Dónde se encuentra siempre la solución óptima (si existe)?",
+    ops: ["En un vértice de la región factible", "En el origen", "En el centro de la región factible", "Fuera de la región factible"],
+    ok: 0,
+    exp: "Es el teorema fundamental de la programación lineal: el óptimo está en una esquina (vértice). Por eso basta con evaluar $Z$ en los vértices."
+  },
+  {
+    p: "Con $Z = 150x_1 + 220x_2$, ¿cuánto vale $Z$ en el vértice $(150;\\ 100)$?",
+    ops: ["$44\\,500$", "$44\\,000$", "$37\\,000$", "$22\\,000$"],
+    ok: 0,
+    exp: "$Z = 150(150) + 220(100) = 22\\,500 + 22\\,000 = 44\\,500$."
+  },
+  {
+    p: "Si dos vértices dan el mismo valor máximo de $Z$, ¿qué tipo de solución hay?",
+    ops: ["Solución múltiple (infinitas soluciones óptimas)", "No hay solución", "Solución no acotada", "Hay un error en las cuentas"],
+    ok: 0,
+    exp: "Todos los puntos del borde entre esos dos vértices son óptimos. Pasa cuando la recta de $Z$ es paralela a ese borde."
+  },
+  {
+    p: "Las restricciones $x_1 + x_2 \\le 2$ y $x_1 + x_2 \\ge 5$ aparecen en el mismo problema. ¿Qué pasa?",
+    ops: [
+      "No hay región factible: el problema no tiene solución",
+      "La solución es no acotada",
+      "La solución está en $(2;\\ 5)$",
+      "Hay solución múltiple"
+    ],
+    ok: 0,
+    exp: "Ningún punto puede sumar a la vez como máximo 2 y como mínimo 5: las restricciones se contradicen y la región factible está vacía."
+  }
+];
