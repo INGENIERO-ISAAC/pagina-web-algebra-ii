@@ -105,12 +105,17 @@
       boton.setAttribute("aria-expanded", abierto ? "true" : "false");
       boton.textContent = abierto ? "Cerrar" : "Menú";
     });
+    function cerrar() {
+      menu.classList.remove("abierto");
+      boton.setAttribute("aria-expanded", "false");
+      boton.textContent = "Menú";
+    }
     menu.addEventListener("click", function (ev) {
-      if (ev.target.tagName === "A") {
-        menu.classList.remove("abierto");
-        boton.setAttribute("aria-expanded", "false");
-        boton.textContent = "Menú";
-      }
+      if (ev.target.tagName === "A") cerrar();
+    });
+    // la tecla Esc también cierra el menú
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && menu.classList.contains("abierto")) { cerrar(); boton.focus(); }
     });
   }
 
