@@ -3,3 +3,6 @@
 
 # Capturas de las revisiones con Playwright
 .playwright-mcp/
+
+# Solo para el grupo, no se publica
+CORRECCIONES-APUNTES.md
