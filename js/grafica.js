@@ -143,7 +143,7 @@
       ctx.strokeStyle = "#C9CED5";
       ctx.strokeRect(m.izq + 0.5, m.arr + 0.5, anchoUtil, altoUtil);
       ctx.fillStyle = COLORES.texto;
-      ctx.font = "12px 'Atkinson Hyperlegible', sans-serif";
+      ctx.font = "12px 'Lexend', sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       for (let x = Math.ceil(r.xmin / pasoX) * pasoX; x <= r.xmax + 1e-12; x += pasoX) {
@@ -254,7 +254,7 @@
         ctx.strokeStyle = "#fff";
         ctx.stroke();
         if (p[2]) {
-          ctx.font = "bold 13px 'Atkinson Hyperlegible', sans-serif";
+          ctx.font = "bold 13px 'Lexend', sans-serif";
           ctx.fillStyle = "#24272B";
           ctx.textAlign = X > self.w - 120 ? "right" : "left";
           ctx.textBaseline = "bottom";
@@ -274,7 +274,7 @@
       const y = this.margen.arr + 12 + this._nLeyenda * 18;
       const x = this.margen.izq + 12;
       ctx.save();
-      ctx.font = "bold 13px 'Atkinson Hyperlegible', sans-serif";
+      ctx.font = "bold 13px 'Lexend', sans-serif";
       const ancho = ctx.measureText(texto).width;
       ctx.fillStyle = "rgba(255,255,255,0.88)";
       ctx.fillRect(x - 4, y - 9, ancho + 30, 18);

@@ -11,12 +11,10 @@
   src: url("../vendor/fuentes/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); }
 @font-face { font-family: "Bricolage Grotesque"; font-weight: 800; font-display: swap;
   src: url("../vendor/fuentes/bricolage-grotesque-latin-800-normal.woff2") format("woff2"); }
-@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap;
-  src: url("../vendor/fuentes/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
-@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap;
-  src: url("../vendor/fuentes/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2"); }
-@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap;
-  src: url("../vendor/fuentes/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 400; font-display: swap;
+  src: url("../vendor/fuentes/lexend-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 600 700; font-display: swap;
+  src: url("../vendor/fuentes/lexend-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Caveat"; font-weight: 500; font-display: swap;
   src: url("../vendor/fuentes/caveat-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Caveat"; font-weight: 700; font-display: swap;
@@ -42,13 +40,13 @@
 
   /* Tipografía */
   --f-titulo: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-texto: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-texto: "Lexend", "Segoe UI", system-ui, sans-serif;
   --f-mano: "Caveat", "Segoe Print", cursive;
 
   /* Escala tipográfica (razón 1.25) */
   --t-xs: 0.8rem;
   --t-s: 0.9rem;
-  --t-m: 1.0625rem;
+  --t-m: 1rem;
   --t-l: 1.33rem;
   --t-xl: 1.66rem;
   --t-2xl: 2.07rem;
@@ -75,7 +73,7 @@ body {
   margin: 0;
   font-family: var(--f-texto);
   font-size: var(--t-m);
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--grafito);
   background-color: var(--papel);
   /* papel cuadriculado */
@@ -110,7 +108,7 @@ a:hover { color: var(--grafito); text-decoration-color: var(--naranja); }
   border-radius: 2px;
 }
 
-strong { font-weight: 700; }
+strong { font-weight: 600; }
 
 .solo-lector {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -125,7 +123,7 @@ strong { font-weight: 700; }
 
 /* KaTeX: un poco más grande para que las fracciones se lean bien */
 .katex { font-size: 1.12em; }
-.katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; padding: 0.4em 0; }
+.katex-display { margin: 0.8em 0; overflow-x: auto; overflow-y: hidden; padding: 0.4em 0; scrollbar-width: thin; }
 
 /* ---------- Encabezado del sitio ---------- */
 .cabecera {
@@ -366,7 +364,8 @@ strong { font-weight: 700; }
   max-width: var(--ancho-max); margin: 0 auto; padding: 0 1.25rem 4rem;
   display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 3rem; align-items: start;
 }
-@media (max-width: 960px) { .tema-layout { grid-template-columns: 1fr; gap: 1rem; } }
+@media (max-width: 960px) { .tema-layout { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
+.contenido { min-width: 0; }
 
 /* Índice lateral */
 .indice {
@@ -376,6 +375,7 @@ strong { font-weight: 700; }
   padding-right: 0.5rem;
 }
 .indice h2 { font-size: var(--t-m); margin-bottom: 0.6rem; }
+.indice summary { font: 700 var(--t-m) var(--f-titulo); margin-bottom: 0.6rem; cursor: pointer; }
 .indice ol { list-style: none; padding: 0; margin: 0; }
 .indice li { margin: 0; }
 .indice a {
@@ -434,7 +434,7 @@ strong { font-weight: 700; }
   margin: 1.5rem 0;
   box-shadow: var(--sombra);
 }
-.ejercicio__titulo { font-size: var(--t-l); margin-bottom: 0.6rem; }
+.contenido .ejercicio__titulo { font-size: var(--t-l); margin: 0 0 0.6rem; }
 .ejercicio__fuente { font-size: var(--t-xs); color: var(--grafito-suave); }
 .ejercicio details { margin-top: 0.75rem; }
 .ejercicio summary {
@@ -521,7 +521,9 @@ table.tabla {
 
 /* ---------- Mini-quiz ---------- */
 .quiz { background: var(--tarjeta); border: 2px solid var(--grafito); border-radius: var(--radio); padding: 1.5rem; margin: 2rem 0; }
-.pregunta { border-top: 1px solid var(--borde); padding: 1.25rem 0 0.5rem; margin: 0; }
+.pregunta { border: 0; border-top: 1px solid var(--borde); padding: 1.25rem 0 0.5rem; margin: 0; min-width: 0; }
+.pregunta legend { float: left; width: 100%; }
+.pregunta legend + * { clear: both; }
 .pregunta:first-of-type { border-top: 0; padding-top: 0.5rem; }
 .pregunta legend { font-weight: 700; margin-bottom: 0.7rem; padding: 0; }
 .pregunta__num { font: 700 var(--t-s) var(--f-titulo); color: var(--naranja-tinta); display: block; }

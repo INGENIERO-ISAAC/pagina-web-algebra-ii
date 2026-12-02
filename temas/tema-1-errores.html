@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tema 1: Teoría de errores | Álgebra II</title>
+  <meta name="description" content="Error absoluto, error relativo y error relativo porcentual explicados paso a paso, con ejercicios resueltos, calculadora y quiz.">
+  <link rel="icon" type="image/png" href="../img/logo-unifranz.png">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script defer src="../vendor/katex/katex.min.js"></script>
+  <script defer src="../vendor/katex/auto-render.min.js"></script>
+  <script defer src="../js/comun.js"></script>
+  <script defer src="../js/preguntas.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/calc-errores.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <a class="cabecera__marca" href="../index.html" aria-label="Inicio: Álgebra II, Unifranz">
+        <img src="../img/logo-unifranz.png" alt="Unifranz" width="118" height="51">
+        <span class="cabecera__materia">Álgebra II</span>
+      </a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="tema-1-errores.html" aria-current="page">1 Errores</a>
+        <a href="tema-2-no-lineales.html">2 No lineales</a>
+        <a href="tema-3-sistemas.html">3 Sistemas</a>
+        <a href="tema-4-matrices.html">4 Matrices</a>
+        <a href="tema-5-interpolacion.html">5 Interpolación</a>
+        <a href="tema-6-programacion-lineal.html">6 Prog. lineal</a>
+        <a href="../quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hoja tema-cabecera">
+    <p class="nota-mano">Tema 1</p>
+    <h1>Teoría de errores</h1>
+    <p>Casi ningún número que usamos en ingeniería es perfecto: lo medimos con una regla, lo redondeamos en la calculadora o lo cortamos a pocos decimales. Este tema te enseña a medir <em>cuánto</em> nos equivocamos.</p>
+  </div>
+
+  <div class="tema-layout">
+    <nav class="indice" aria-label="Secciones del tema">
+      <details open>
+        <summary>En este tema</summary>
+        <ol data-indice></ol>
+      </details>
+    </nav>
+
+    <main class="contenido" id="contenido">
+
+      <!-- ================= Introducción ================= -->
+      <section id="idea">
+        <h2 data-corto="Antes de empezar">Antes de empezar: valor exacto y valor aproximado</h2>
+        <p>Todo el tema gira alrededor de dos números:</p>
+        <ul>
+          <li><strong>Valor exacto</strong> $V_e$: el valor real o verdadero. Por ejemplo, $\pi = 3{,}14159265\ldots$</li>
+          <li><strong>Valor aproximado</strong> $V_a$: el que usamos en la práctica. Por ejemplo, $\pi \approx 3{,}1416$.</li>
+        </ul>
+        <p>La diferencia entre ellos es el <strong>error</strong>. Aparece por tres motivos principales:</p>
+        <ul>
+          <li><strong>Medición:</strong> los instrumentos (reglas, balanzas, termómetros) tienen un límite de precisión.</li>
+          <li><strong>Redondeo:</strong> cuando acortamos un número ajustando la última cifra ($3{,}14159 \to 3{,}142$).</li>
+          <li><strong>Truncamiento:</strong> cuando simplemente cortamos las cifras sobrantes ($3{,}14159 \to 3{,}141$).</li>
+        </ul>
+        <div class="idea">
+          <p><strong>¿Por qué importa?</strong> En los temas siguientes (bisección, Newton, Jacobi...) los métodos se repiten una y otra vez hasta que el error es lo bastante pequeño. Saber calcular el error es lo que te dice <em>cuándo parar</em>.</p>
+        </div>
+      </section>
+
+      <!-- ================= 1.1 Error absoluto ================= -->
+      <section id="error-absoluto">
+        <h2 data-corto="1.1 Error absoluto">1.1 Error absoluto</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Dice <em>cuánto</em> te alejaste del valor real, en las mismas unidades de la medida (cm, kg, °C...).</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Fórmula</p>
+          $$E_a = |V_e - V_a|$$
+        </div>
+        <p>Las barras $|\;|$ son el <strong>valor absoluto</strong>: hacen que el resultado siempre sea positivo. No importa si te pasaste o te quedaste corto; importa la distancia.</p>
+        <ol class="receta">
+          <li>Identifica cuál es el valor exacto y cuál el aproximado.</li>
+          <li>Réstalos.</li>
+          <li>Quita el signo (valor absoluto) y escribe las unidades.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej1-t">
+          <h3 class="ejercicio__titulo" id="ej1-t">Ejercicio 1: aproximar $\pi$</h3>
+          <p>Si usamos $\pi \approx 3{,}1416$ en lugar de $\pi = 3{,}14159265$, ¿cuál es el error absoluto?</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Datos</span>$V_e = 3{,}14159265$ y $V_a = 3{,}1416$</div>
+            <div class="paso"><span class="paso__n">Paso 2. Restar y aplicar valor absoluto</span>
+              $$E_a = |3{,}14159265 - 3{,}1416| = \lvert -0{,}00000735 \rvert =0{,}00000735$$
+            </div>
+            <p class="respuesta">$E_a = 0{,}00000735$</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej2-t">
+          <h3 class="ejercicio__titulo" id="ej2-t">Ejercicio 2: medir una longitud</h3>
+          <p>La longitud real de una pieza es 45,6 cm, pero al medirla se obtuvo 45,4 cm. Calcula el error absoluto.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Datos</span>$V_e = 45{,}6\ \text{cm}$ y $V_a = 45{,}4\ \text{cm}$</div>
+            <div class="paso"><span class="paso__n">Paso 2. Restar</span>
+              $$E_a = |45{,}6 - 45{,}4| = 0{,}2\ \text{cm}$$
+            </div>
+            <p class="respuesta">$E_a = 0{,}2\ \text{cm}$</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 1.2 Error relativo ================= -->
+      <section id="error-relativo">
+        <h2 data-corto="1.2 Error relativo">1.2 Error relativo</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Equivocarse 1 cm al medir una mesa de 100 cm no es tan grave como equivocarse 1 cm al medir un lápiz de 10 cm. El error relativo compara el error con el tamaño de lo que mediste.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Fórmula</p>
+          $$E_r = \frac{E_a}{V_e}$$
+        </div>
+        <p>Como las unidades de arriba y de abajo se cancelan, el error relativo <strong>no tiene unidades</strong>. Es un número decimal, normalmente pequeño.</p>
+        <ol class="receta">
+          <li>Calcula primero el error absoluto $E_a$.</li>
+          <li>Divídelo entre el valor <strong>exacto</strong> $V_e$.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej3-t">
+          <h3 class="ejercicio__titulo" id="ej3-t">Ejercicio 3: el peso de una persona</h3>
+          <p>Una persona pesa realmente 80 kg, pero una balanza marca 87,2 kg. Calcula el error absoluto y el relativo.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Error absoluto</span>
+              $$E_a = |80 - 87{,}2| = \lvert -7{,}2 \rvert =7{,}2\ \text{kg}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Error relativo</span>
+              $$E_r = \frac{7{,}2}{80} = 0{,}09$$
+            </div>
+            <p class="respuesta">$E_a = 7{,}2\ \text{kg}$ y $E_r = 0{,}09$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno quedó 0,04: revisa la división, el resultado correcto es 0,09.</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej4-t">
+          <h3 class="ejercicio__titulo" id="ej4-t">Ejercicio 4: redondear una población</h3>
+          <p>Una ciudad tiene 49 315 944 habitantes, pero en un informe se escribió 49 000 000. Calcula los errores.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Error absoluto</span>
+              $$E_a = |49\,315\,944 - 49\,000\,000| = 315\,944 \text{ habitantes}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Error relativo</span>
+              $$E_r = \frac{315\,944}{49\,315\,944} \approx 0{,}0064$$
+            </div>
+            <p class="respuesta">$E_a = 315\,944$ y $E_r \approx 0{,}0064$</p>
+            <p>Fíjate: el error absoluto parece enorme (¡más de 300 mil personas!), pero el relativo es pequeño. Comparado con el total, el redondeo es bastante bueno.</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 1.3 Error porcentual ================= -->
+      <section id="error-porcentual">
+        <h2 data-corto="1.3 Error porcentual">1.3 Error relativo porcentual</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Es el mismo error relativo, pero en porcentaje, que es más fácil de entender: "me equivoqué un 2 %" se entiende mejor que "me equivoqué 0,02".</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Fórmula</p>
+          $$E_{\%} = E_r \cdot 100 = \frac{E_a}{V_e} \cdot 100$$
+        </div>
+
+        <article class="ejercicio" aria-labelledby="ej5-t">
+          <h3 class="ejercicio__titulo" id="ej5-t">Ejercicio 5: un termómetro</h3>
+          <p>La temperatura real de un líquido es 80 °C y el termómetro marca 78,4 °C. Calcula los tres errores.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Error absoluto</span>
+              $$E_a = |80 - 78{,}4| = 1{,}6\ ^{\circ}\text{C}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Error relativo</span>
+              $$E_r = \frac{1{,}6}{80} = 0{,}02$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Error porcentual</span>
+              $$E_{\%} = 0{,}02 \cdot 100 = 2\%$$
+            </div>
+            <p class="respuesta">$E_a = 1{,}6\ ^{\circ}\text{C}$, $E_r = 0{,}02$ y $E_{\%} = 2\%$</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej6-t">
+          <h3 class="ejercicio__titulo" id="ej6-t">Ejercicio 6: el área de un círculo</h3>
+          <p>Un círculo tiene radio real $r = 10$ m, pero por error se usó $r = 9{,}8$ m para calcular su área con $A = \pi r^2$. ¿Cuál es el error porcentual del área?</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Valor exacto (con el radio correcto)</span>
+              $$V_e = \pi (10)^2 = 314{,}15927\ \text{m}^2$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Valor aproximado (con el radio equivocado)</span>
+              $$V_a = \pi (9{,}8)^2 = 301{,}71856\ \text{m}^2$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Errores</span>
+              $$E_a = |314{,}15927 - 301{,}71856| = 12{,}44071\ \text{m}^2$$
+              $$E_{\%} = \frac{12{,}44071}{314{,}15927} \cdot 100 \approx 3{,}96\%$$
+            </div>
+            <p class="respuesta">$E_{\%} \approx 3{,}96\%$</p>
+            <p>Un error de solo 2 % en el radio produjo casi 4 % de error en el área, porque el radio está <strong>al cuadrado</strong>. Los errores pueden crecer al hacer cuentas.</p>
+          </details>
+        </article>
+
+        <aside class="ojo" aria-label="Errores comunes">
+          <p class="ojo__titulo">¡Ojo! Errores comunes</p>
+          <ul>
+            <li>Dividir entre el valor <strong>aproximado</strong>: siempre se divide entre el <strong>exacto</strong>.</li>
+            <li>Olvidar el valor absoluto y dejar un error negativo.</li>
+            <li>Poner unidades al error relativo (no tiene) o quitárselas al absoluto (sí tiene).</li>
+            <li>Olvidar multiplicar por 100 en el error porcentual, o multiplicar dos veces.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= Extra: mediciones repetidas ================= -->
+      <section id="mediciones">
+        <h2 data-corto="Varias mediciones">Cuando no conocemos el valor exacto: varias mediciones</h2>
+        <p>En un laboratorio casi nunca sabemos el valor exacto. Lo que se hace es <strong>medir varias veces</strong> y usar el promedio como mejor estimación. En clase usamos estas fórmulas:</p>
+        <div class="formula">
+          <p class="formula__nombre">Valor medio</p>
+          $$\bar{x} = \frac{x_1 + x_2 + \cdots + x_n}{n}$$
+          <p class="formula__nombre">Error aparente de cada medida</p>
+          $$E_{ap} = x_i - \bar{x}$$
+          <p class="formula__nombre">Error absoluto</p>
+          $$E_{abs} = \sqrt{\frac{\sum E_{ap}^{\,2}}{n(n-1)}}$$
+          <p class="formula__nombre">Error porcentual</p>
+          $$E_{\%} = \frac{E_{abs}}{\bar{x}} \cdot 100$$
+        </div>
+        <p>El error aparente sí puede ser negativo: dice si esa medida quedó por encima o por debajo del promedio. Por eso se eleva al cuadrado antes de sumarlo.</p>
+
+        <article class="ejercicio" aria-labelledby="ej7-t">
+          <h3 class="ejercicio__titulo" id="ej7-t">Ejercicio 7: medir un lápiz cinco veces</h3>
+          <p>Cinco compañeros midieron el mismo lápiz y obtuvieron: 15,2; 15,4; 15,1; 15,3 y 15,5 cm. Calcula el valor medio, el error absoluto y el error porcentual.</p>
+          <p class="ejercicio__fuente">Ejercicio de práctica con las fórmulas de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Valor medio</span>
+              $$\bar{x} = \frac{15{,}2 + 15{,}4 + 15{,}1 + 15{,}3 + 15{,}5}{5} = \frac{76{,}5}{5} = 15{,}3\ \text{cm}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Errores aparentes</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$i$</th><th>$x_i$</th><th>$E_{ap} = x_i - \bar{x}$</th><th>$E_{ap}^{\,2}$</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>15,2</td><td>−0,1</td><td>0,01</td></tr>
+                    <tr><td>2</td><td>15,4</td><td>0,1</td><td>0,01</td></tr>
+                    <tr><td>3</td><td>15,1</td><td>−0,2</td><td>0,04</td></tr>
+                    <tr><td>4</td><td>15,3</td><td>0</td><td>0</td></tr>
+                    <tr><td>5</td><td>15,5</td><td>0,2</td><td>0,04</td></tr>
+                    <tr class="destacada"><td colspan="3">$\sum E_{ap}^{\,2}$</td><td>0,1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Error absoluto</span>
+              $$E_{abs} = \sqrt{\frac{0{,}1}{5(5-1)}} = \sqrt{\frac{0{,}1}{20}} = \sqrt{0{,}005} \approx 0{,}0707\ \text{cm}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Error porcentual</span>
+              $$E_{\%} = \frac{0{,}0707}{15{,}3} \cdot 100 \approx 0{,}46\%$$
+            </div>
+            <p class="respuesta">El lápiz mide $15{,}3 \pm 0{,}07$ cm, con un error de $0{,}46\%$.</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= Extra: redondeo y truncamiento ================= -->
+      <section id="redondeo">
+        <h2 data-corto="Redondeo y truncamiento">Redondeo y truncamiento</h2>
+        <p>Son las dos formas de quedarnos con menos decimales. Supón que queremos 3 decimales:</p>
+        <ul>
+          <li><strong>Truncar</strong> es cortar sin mirar nada más: $3{,}14159 \to 3{,}141$.</li>
+          <li><strong>Redondear</strong> es mirar la cifra siguiente. Si es 5 o más, la última cifra que conservas sube en uno; si es menor que 5, se queda igual: $3{,}14159 \to 3{,}142$ (la siguiente cifra es 5).</li>
+        </ul>
+
+        <article class="ejercicio" aria-labelledby="ej8-t">
+          <h3 class="ejercicio__titulo" id="ej8-t">Ejercicio 8: ¿qué conviene más?</h3>
+          <p>Trunca y redondea $\pi = 3{,}14159265\ldots$ a 3 decimales. ¿Con cuál de los dos el error es menor?</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Truncar</span>
+              $$3{,}141 \qquad E_a = |3{,}14159265 - 3{,}141| \approx 0{,}00059$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Redondear (la cifra siguiente es 5)</span>
+              $$3{,}142 \qquad E_a = |3{,}14159265 - 3{,}142| \approx 0{,}00041$$
+            </div>
+            <p class="respuesta">Redondear deja menos error ($0{,}00041 &lt; 0{,}00059$).</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej9-t">
+          <h3 class="ejercicio__titulo" id="ej9-t">Ejercicio 9: actividad de redondeo</h3>
+          <p>Redondea cada número a los decimales indicados.</p>
+          <p class="ejercicio__fuente">Actividad 2 de los apuntes de clase.</p>
+          <details>
+            <summary>Ver respuestas</summary>
+            <div class="tabla-envoltura">
+              <table class="tabla">
+                <thead><tr><th>Número</th><th>Decimales</th><th>Cifra siguiente</th><th>Resultado</th></tr></thead>
+                <tbody>
+                  <tr><td>8,9876</td><td>1</td><td>8 (sube)</td><td>9,0</td></tr>
+                  <tr><td>12,0812</td><td>2</td><td>1 (se queda)</td><td>12,08</td></tr>
+                  <tr><td>0,09145</td><td>3</td><td>4 (se queda)</td><td>0,091</td></tr>
+                  <tr><td>6,57134</td><td>1</td><td>7 (sube)</td><td>6,6</td></tr>
+                  <tr><td>10,57134</td><td>2</td><td>1 (se queda)</td><td>10,57</td></tr>
+                  <tr><td>1,07154</td><td>3</td><td>5 (sube)</td><td>1,072</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno, 8,9876 quedó como 8,9. Como la siguiente cifra es 8, el 9 sube a 10 y se lleva uno: 9,0.</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej10-t">
+          <h3 class="ejercicio__titulo" id="ej10-t">Ejercicio 10: cuando truncar y redondear coinciden</h3>
+          <p>Trunca y redondea $x = 25{,}67841$ a 3 decimales y calcula el error de cada uno.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Truncar</span>$25{,}678$, con $E_a = |25{,}67841 - 25{,}678| = 0{,}00041$</div>
+            <div class="paso"><span class="paso__n">Paso 2. Redondear</span>La cifra siguiente es 4 (menor que 5), así que también queda $25{,}678$, con el mismo error $0{,}00041$.</div>
+            <p class="respuesta">Ambos dan $25{,}678$ y $E_a = 0{,}00041$.</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno se redondeó a 25,679, pero como la cifra que sigue es 4, no sube.</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= Calculadora ================= -->
+      <section id="calculadora">
+        <h2 data-corto="Calculadora">Calculadora de errores</h2>
+        <p>Úsala para revisar tus tareas. Escribe tus datos y verás cada paso, igual que en los ejercicios resueltos.</p>
+
+        <div class="calc">
+          <div class="pestanas" role="tablist" aria-label="Tipo de cálculo">
+            <button type="button" role="tab" id="tab-uno" aria-controls="panel-uno" aria-selected="true">Un valor</button>
+            <button type="button" role="tab" id="tab-varias" aria-controls="panel-varias" aria-selected="false">Varias mediciones</button>
+            <button type="button" role="tab" id="tab-red" aria-controls="panel-red" aria-selected="false">Redondeo y truncamiento</button>
+          </div>
+
+          <div role="tabpanel" id="panel-uno" aria-labelledby="tab-uno">
+            <form id="err-uno-form">
+              <p class="calc__ayuda">Calcula el error absoluto, el relativo y el porcentual a partir del valor exacto y el aproximado.</p>
+              <div class="calc__campos">
+                <div class="campo">
+                  <label for="err-ve">Valor exacto $V_e$</label>
+                  <input id="err-ve" inputmode="decimal" value="80" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="err-va">Valor aproximado $V_a$</label>
+                  <input id="err-va" inputmode="decimal" value="87,2" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="err-unidad">Unidad (opcional)</label>
+                  <input id="err-unidad" value="kg" autocomplete="off">
+                  <small>Por ejemplo: cm, kg, °C</small>
+                </div>
+              </div>
+              <button class="boton" type="submit">Calcular errores</button>
+            </form>
+            <div class="calc__resultado" id="err-uno-salida" aria-live="polite"></div>
+          </div>
+
+          <div role="tabpanel" id="panel-varias" aria-labelledby="tab-varias" hidden>
+            <form id="err-varias-form">
+              <p class="calc__ayuda">Escribe todas las mediciones separadas por espacios, punto y coma o una por línea. La coma se usa para los decimales.</p>
+              <div class="campo">
+                <label for="err-lista">Mediciones</label>
+                <textarea id="err-lista" rows="3">15,2; 15,4; 15,1; 15,3; 15,5</textarea>
+              </div>
+              <p><button class="boton" type="submit">Calcular errores</button></p>
+            </form>
+            <div class="calc__resultado" id="err-varias-salida" aria-live="polite"></div>
+          </div>
+
+          <div role="tabpanel" id="panel-red" aria-labelledby="tab-red" hidden>
+            <form id="err-red-form">
+              <p class="calc__ayuda">Compara qué pasa al truncar y al redondear un número a cierta cantidad de decimales.</p>
+              <div class="calc__campos">
+                <div class="campo">
+                  <label for="err-num">Número</label>
+                  <input id="err-num" inputmode="decimal" value="3,14159265" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="err-dec">Decimales a conservar</label>
+                  <input id="err-dec" type="number" min="0" max="10" value="3">
+                </div>
+              </div>
+              <button class="boton" type="submit">Truncar y redondear</button>
+            </form>
+            <div class="calc__resultado" id="err-red-salida" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Mini-quiz ================= -->
+      <section id="quiz">
+        <h2 data-corto="Mini-quiz">Mini-quiz: ¿cuánto aprendiste?</h2>
+        <p>Son 8 preguntas. Al elegir una respuesta verás al instante si es correcta y por qué.</p>
+        <div class="quiz" data-quiz="tema1"></div>
+      </section>
+
+      <nav class="nav-temas" aria-label="Navegación entre temas">
+        <a href="../index.html">Volver al inicio</a>
+        <a href="tema-2-no-lineales.html">Tema 2: Ecuaciones no lineales</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="pie">
+    <div class="pie__fila">
+      <p>Álgebra II, Unifranz. Trabajo grupal del 2do semestre de Ingeniería de Sistemas, 2026.</p>
+      <p>Hecho con HTML, CSS y JavaScript. Fórmulas con <a href="https://katex.org" rel="noopener">KaTeX</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
