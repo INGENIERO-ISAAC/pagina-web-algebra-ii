@@ -1,0 +1,5 @@
+# Archivos fuente grandes (el PDF de apuntes pesa 110 MB)
+*.pdf
+
+# Capturas de las revisiones con Playwright
+.playwright-mcp/

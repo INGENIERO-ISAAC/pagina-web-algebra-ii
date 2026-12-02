@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Álgebra II, paso a paso | Unifranz</title>
+  <meta name="description" content="Guía de Álgebra II para estudiantes que vienen de Álgebra I: teoría de errores, ecuaciones no lineales, sistemas, matrices, interpolación y programación lineal, con ejercicios resueltos, calculadoras y quiz.">
+  <link rel="icon" type="image/png" href="img/logo-unifranz.png">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/auto-render.min.js"></script>
+  <script defer src="js/comun.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <a class="cabecera__marca" href="index.html" aria-label="Inicio: Álgebra II, Unifranz">
+        <img src="img/logo-unifranz.png" alt="Unifranz" width="118" height="51">
+        <span class="cabecera__materia">Álgebra II</span>
+      </a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="temas/tema-1-errores.html">1 Errores</a>
+        <a href="temas/tema-2-no-lineales.html">2 No lineales</a>
+        <a href="temas/tema-3-sistemas.html">3 Sistemas</a>
+        <a href="temas/tema-4-matrices.html">4 Matrices</a>
+        <a href="temas/tema-5-interpolacion.html">5 Interpolación</a>
+        <a href="temas/tema-6-programacion-lineal.html">6 Prog. lineal</a>
+        <a href="quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== Portada ===== -->
+    <section class="hoja portada" aria-labelledby="titulo-portada">
+      <p class="renglon-cuaderno" aria-hidden="true">
+        <span>Tema: <b>Álgebra II</b></span>
+        <span>Semestre: <b>2do</b></span>
+      </p>
+
+      <div class="portada__grid">
+        <div>
+          <h1 id="titulo-portada">Álgebra II, paso a paso</h1>
+          <svg class="trazo" viewBox="0 0 560 40" aria-hidden="true" focusable="false">
+            <path d="M6 30 C 90 14, 170 10, 250 16 S 330 30, 300 22 S 420 6, 552 12"
+                  fill="none" stroke="#FD8F04" stroke-width="9" stroke-linecap="round"/>
+          </svg>
+          <p class="portada__intro">Ya aprobaste Álgebra I. Aquí tienes los seis temas de este semestre explicados con calma, con ejercicios resueltos de clase, calculadoras que muestran cada paso y un quiz para ver cuánto aprendiste.</p>
+          <div class="acciones">
+            <a class="boton" href="temas/tema-1-errores.html">Empezar por el Tema 1</a>
+            <a class="boton boton--claro" href="quiz.html">Hacer el quiz general</a>
+          </div>
+        </div>
+
+        <aside class="ficha" aria-labelledby="titulo-ficha">
+          <h2 id="titulo-ficha">Datos del trabajo</h2>
+          <dl>
+            <dt>Universidad</dt>
+            <dd>Universidad Privada Franz Tamayo (Unifranz)</dd>
+            <dt>Materia</dt>
+            <dd>Álgebra II</dd>
+            <dt>Semestre</dt>
+            <dd>2do semestre, Ingeniería de Sistemas</dd>
+            <dt>Docente</dt>
+            <dd>Ing. Jeanette Juaniquina Tito</dd>
+            <dt>Integrantes</dt>
+            <dd>
+              <ol>
+                <li>Isaac Flores Callisaya</li>
+                <li>Beymar Josue Coasaca Tula</li>
+                <li>Brayan Huallpa Carrillo</li>
+                <li>Alejandro Huanca Tudela</li>
+                <li>[Integrante 5]</li>
+              </ol>
+            </dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Mapa de temas ===== -->
+    <section class="seccion" aria-labelledby="titulo-temas">
+      <h2 class="seccion__titulo" id="titulo-temas">Los seis temas del semestre</h2>
+      <p class="seccion__bajada">Están en el orden en que se avanzan en clase. Cada tema usa lo que aprendiste en el anterior, así que conviene seguirlos en orden.</p>
+
+      <ol class="mapa">
+        <li>
+          <a class="tema-tarjeta" href="temas/tema-1-errores.html">
+            <span class="tema-tarjeta__num" aria-hidden="true">1</span>
+            <h3>Teoría de errores</h3>
+            <ul>
+              <li>Error absoluto</li>
+              <li>Error relativo</li>
+              <li>Error relativo porcentual</li>
+            </ul>
+            <p class="tema-tarjeta__extra"><span class="etiqueta">Calculadora</span>de errores</p>
+          </a>
+        </li>
+        <li>
+          <a class="tema-tarjeta" href="temas/tema-2-no-lineales.html">
+            <span class="tema-tarjeta__num" aria-hidden="true">2</span>
+            <h3>Ecuaciones no lineales</h3>
+            <ul>
+              <li>Método de bisección</li>
+              <li>Método de Newton-Raphson</li>
+              <li>Punto fijo (visto en clase)</li>
+            </ul>
+            <p class="tema-tarjeta__extra"><span class="etiqueta">Calculadora</span>de raíces con gráfica</p>
+          </a>
+        </li>
+        <li>
+          <a class="tema-tarjeta" href="temas/tema-3-sistemas.html">
+            <span class="tema-tarjeta__num" aria-hidden="true">3</span>
+            <h3>Sistemas de ecuaciones</h3>
+            <ul>
+              <li>Ecuaciones lineales y reducción</li>
+              <li>Gauss y Gauss-Jordan</li>
+              <li>Cramer y Jacobi (vistos en clase)</li>
+            </ul>
+            <p class="tema-tarjeta__extra"><span class="etiqueta">Calculadora</span>de sistemas paso a paso</p>
+          </a>
+        </li>
+        <li>
+          <a class="tema-tarjeta" href="temas/tema-4-matrices.html">
+            <span class="tema-tarjeta__num" aria-hidden="true">4</span>
+            <h3>Métodos numéricos sobre matrices</h3>
+            <ul>
+              <li>Tipos y operaciones con matrices</li>
+              <li>Descomposición LU</li>
+              <li>Matriz inversa</li>
+            </ul>
+            <p class="tema-tarjeta__extra"><span class="etiqueta">Calculadora</span>de matrices</p>
+          </a>
+        </li>
+        <li>
+          <a class="tema-tarjeta" href="temas/tema-5-interpolacion.html">
+            <span class="tema-tarjeta__num" aria-hidden="true">5</span>
+            <h3>Interpolación y aproximación polinomial</h3>
+            <ul>
+              <li>Interpolación lineal</li>
+              <li>Diferencias divididas y polinomio de Newton</li>
+              <li>Interpolación de Lagrange</li>
+            </ul>
+            <p class="tema-tarjeta__extra"><span class="etiqueta">Calculadora</span>de interpolación con gráfica</p>
+          </a>
+        </li>
+        <li>
+          <a class="tema-tarjeta" href="temas/tema-6-programacion-lineal.html">
+            <span class="tema-tarjeta__num" aria-hidden="true">6</span>
+            <h3>Modelos lineales de optimización</h3>
+            <ul>
+              <li>Programación lineal</li>
+              <li>Método gráfico</li>
+            </ul>
+            <p class="tema-tarjeta__extra"><span class="etiqueta">Calculadora</span>del método gráfico</p>
+          </a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Cómo estudiar con la página ===== -->
+    <section class="seccion" aria-labelledby="titulo-uso">
+      <h2 class="seccion__titulo" id="titulo-uso">Cómo estudiar cada tema</h2>
+      <p class="seccion__bajada">Te recomendamos este orden dentro de cada página.</p>
+      <ol class="pasos-uso">
+        <li>
+          <h3>Lee la idea</h3>
+          <p>Cada método empieza con para qué sirve y su fórmula, sin rodeos.</p>
+        </li>
+        <li>
+          <h3>Sigue un ejercicio</h3>
+          <p>Intenta resolverlo en tu cuaderno y luego abre la solución paso a paso.</p>
+        </li>
+        <li>
+          <h3>Prueba la calculadora</h3>
+          <p>Cambia los datos y mira cómo cambia cada paso. Sirve para revisar tus tareas.</p>
+        </li>
+        <li>
+          <h3>Mide lo que sabes</h3>
+          <p>Responde el mini-quiz del tema. Cuando termines todos, haz el quiz general.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__fila">
+      <p>Álgebra II, Unifranz. Trabajo grupal del 2do semestre de Ingeniería de Sistemas, 2026.</p>
+      <p>Hecho con HTML, CSS y JavaScript. Fórmulas con <a href="https://katex.org" rel="noopener">KaTeX</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
