@@ -66,3 +66,70 @@ window.PREGUNTAS.tema1 = [
     exp: "$E_{ap} = x_i - \\bar{x} = 15{,}5 - 15{,}3 = 0{,}2$ cm. El error aparente sí puede ser negativo: indica si esa medida quedó por encima o por debajo de la media."
   }
 ];
+
+/* ---------------- Tema 2: Ecuaciones no lineales ---------------- */
+window.PREGUNTAS.tema2 = [
+  {
+    p: "Para usar el método de bisección en el intervalo $[x_I, x_S]$, ¿qué condición debe cumplirse?",
+    ops: [
+      "$f(x_I) \\cdot f(x_S) < 0$ (la función cambia de signo)",
+      "$f(x_I) \\cdot f(x_S) > 0$",
+      "$f'(x_I) = 0$",
+      "$x_I$ y $x_S$ deben ser enteros"
+    ],
+    ok: 0,
+    exp: "Si $f$ es negativa en un extremo y positiva en el otro, la curva tiene que cruzar el eje $x$ en algún punto del medio. Eso garantiza que hay una raíz."
+  },
+  {
+    p: "En bisección, con $x_I = 2$ y $x_S = 3$, ¿cuánto vale el primer $x_r$?",
+    ops: ["$2{,}5$", "$5$", "$1$", "$2{,}25$"],
+    ok: 0,
+    exp: "$x_r = \\dfrac{x_I + x_S}{2} = \\dfrac{2 + 3}{2} = 2{,}5$. Siempre es el punto medio del intervalo."
+  },
+  {
+    p: "En bisección obtienes $f(x_I) \\cdot f(x_r) < 0$. ¿Qué haces en la siguiente iteración?",
+    ops: ["$x_S = x_r$", "$x_I = x_r$", "Te detienes: $x_r$ es la raíz", "Cambias de método"],
+    ok: 0,
+    exp: "El producto negativo indica que hay cambio de signo entre $x_I$ y $x_r$: la raíz está en la mitad izquierda, así que el nuevo extremo superior es $x_r$."
+  },
+  {
+    p: "¿Cuál es la fórmula del método de Newton-Raphson?",
+    ops: [
+      "$x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$",
+      "$x_{n+1} = \\dfrac{x_I + x_S}{2}$",
+      "$x_{n+1} = g(x_n)$",
+      "$x_{n+1} = x_n + f(x_n) \\cdot f'(x_n)$"
+    ],
+    ok: 0,
+    exp: "Newton sigue la recta tangente a la curva hasta donde corta el eje $x$. Esa idea da la fórmula $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$."
+  },
+  {
+    p: "Con Newton-Raphson, $f(x) = x^2 - 5$ y $x_0 = 2$, ¿cuánto vale $x_1$?",
+    ops: ["$2{,}25$", "$2{,}5$", "$1{,}75$", "$2{,}2361$"],
+    ok: 0,
+    exp: "$f(2) = -1$ y $f'(x) = 2x$, así que $f'(2) = 4$. Entonces $x_1 = 2 - \\dfrac{-1}{4} = 2{,}25$."
+  },
+  {
+    p: "¿En qué caso falla Newton-Raphson?",
+    ops: [
+      "Cuando $f'(x_n) = 0$",
+      "Cuando $f(x_n) < 0$",
+      "Cuando $x_0$ es negativo",
+      "Nunca falla"
+    ],
+    ok: 0,
+    exp: "Si la derivada vale 0, habría que dividir entre cero: la recta tangente es horizontal y nunca corta el eje $x$."
+  },
+  {
+    p: "En el método de punto fijo con $x = g(x)$, ¿qué condición asegura que el método converge cerca de la raíz?",
+    ops: ["$|g'(x)| < 1$", "$|g'(x)| > 1$", "$g(x) = 0$", "$f'(x) = 0$"],
+    ok: 0,
+    exp: "Si $|g'(x)| < 1$, cada paso acerca más los valores al punto fijo. Si $|g'(x)| > 1$, los errores crecen y el método diverge."
+  },
+  {
+    p: "Si $x_n = 2{,}1$ y $x_{n+1} = 2{,}0946$, ¿cuál es el error aproximado porcentual que usamos en clase?",
+    ops: ["$\\approx 0{,}26\\%$", "$\\approx 0{,}0054\\%$", "$\\approx 2{,}6\\%$", "$\\approx 25\\%$"],
+    ok: 0,
+    exp: "$E_a = \\left|\\dfrac{x_{n+1} - x_n}{x_{n+1}}\\right| \\cdot 100 = \\left|\\dfrac{2{,}0946 - 2{,}1}{2{,}0946}\\right| \\cdot 100 \\approx 0{,}26\\%$."
+  }
+];

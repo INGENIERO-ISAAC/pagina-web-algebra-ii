@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tema 2: Ecuaciones no lineales | Álgebra II</title>
+  <meta name="description" content="Métodos de bisección, Newton-Raphson y punto fijo para resolver ecuaciones no lineales, con ejercicios resueltos, calculadora con gráfica y quiz.">
+  <link rel="icon" type="image/png" href="../img/logo-unifranz.png">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script defer src="../vendor/katex/katex.min.js"></script>
+  <script defer src="../vendor/katex/auto-render.min.js"></script>
+  <script defer src="../js/comun.js"></script>
+  <script defer src="../js/expresion.js"></script>
+  <script defer src="../js/grafica.js"></script>
+  <script defer src="../js/preguntas.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/calc-raices.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <a class="cabecera__marca" href="../index.html" aria-label="Inicio: Álgebra II, Unifranz">
+        <img src="../img/logo-unifranz.png" alt="Unifranz" width="118" height="51">
+        <span class="cabecera__materia">Álgebra II</span>
+      </a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="tema-1-errores.html">1 Errores</a>
+        <a href="tema-2-no-lineales.html" aria-current="page">2 No lineales</a>
+        <a href="tema-3-sistemas.html">3 Sistemas</a>
+        <a href="tema-4-matrices.html">4 Matrices</a>
+        <a href="tema-5-interpolacion.html">5 Interpolación</a>
+        <a href="tema-6-programacion-lineal.html">6 Prog. lineal</a>
+        <a href="../quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hoja tema-cabecera">
+    <p class="nota-mano">Tema 2</p>
+    <h1>Solución de ecuaciones no lineales</h1>
+    <p>En Álgebra I despejabas $x$. Pero una ecuación como $x^3 - 2x - 5 = 0$ o $e^x = 3x$ no se puede despejar. Aquí aprenderás a encontrar sus soluciones acercándote paso a paso.</p>
+  </div>
+
+  <div class="tema-layout">
+    <nav class="indice" aria-label="Secciones del tema">
+      <details open>
+        <summary>En este tema</summary>
+        <ol data-indice></ol>
+      </details>
+    </nav>
+
+    <main class="contenido" id="contenido">
+
+      <!-- ================= Introducción ================= -->
+      <section id="idea">
+        <h2 data-corto="Antes de empezar">Antes de empezar: ¿qué es una raíz?</h2>
+        <p>Una <strong>ecuación no lineal</strong> es la que tiene potencias, raíces, exponenciales, logaritmos o funciones trigonométricas. Hay dos tipos:</p>
+        <ul>
+          <li><strong>Algebraicas:</strong> solo tienen potencias de $x$, como $x^3 - 2x - 5 = 0$.</li>
+          <li><strong>Trascendentes:</strong> tienen $e^x$, $\ln x$, $\operatorname{sen} x$..., como $e^x - 3x = 0$.</li>
+        </ul>
+        <p>Resolver $f(x) = 0$ es buscar la <strong>raíz</strong>: el valor de $x$ donde la gráfica de $f$ cruza el eje $x$.</p>
+        <div class="idea">
+          <p><strong>La idea de todo el tema:</strong> como no podemos despejar, empezamos con un valor aproximado y lo vamos mejorando una y otra vez. Cada repetición se llama <strong>iteración</strong>. Nos detenemos cuando el error es menor que una <strong>tolerancia</strong> que elegimos.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Error aproximado porcentual (criterio para parar)</p>
+          $$E_a = \left| \frac{x_{\text{nuevo}} - x_{\text{anterior}}}{x_{\text{nuevo}}} \right| \cdot 100$$
+        </div>
+        <p>Es el error relativo porcentual del Tema 1, pero comparando una iteración con la anterior, porque no conocemos el valor exacto. Si $E_a$ es menor que la tolerancia (por ejemplo $0{,}01\%$), la respuesta ya es lo bastante buena.</p>
+      </section>
+
+      <!-- ================= 2.1 Bisección ================= -->
+      <section id="biseccion">
+        <h2 data-corto="2.1 Bisección">2.1 Método de bisección</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Es como adivinar un número del 1 al 100 preguntando "¿es mayor o menor?": cada vez descartas la mitad. Si $f(x)$ es negativa en un extremo de un intervalo y positiva en el otro, la raíz está en el medio. Partimos el intervalo por la mitad una y otra vez.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Punto medio</p>
+          $$x_r = \frac{x_I + x_S}{2}$$
+          <p class="formula__nombre">Regla para elegir la mitad</p>
+          $$f(x_I) \cdot f(x_r) \begin{cases} < 0 & \Rightarrow\ x_S = x_r \ \text{(la raíz está a la izquierda)} \\[4pt] > 0 & \Rightarrow\ x_I = x_r \ \text{(la raíz está a la derecha)} \\[4pt] = 0 & \Rightarrow\ x_r \text{ es la raíz exacta} \end{cases}$$
+        </div>
+        <ol class="receta">
+          <li>Elige $x_I$ (inferior) y $x_S$ (superior) tales que $f(x_I) \cdot f(x_S) < 0$, es decir, que la función cambie de signo.</li>
+          <li>Calcula el punto medio $x_r$.</li>
+          <li>Calcula $f(x_I) \cdot f(x_r)$ y usa la regla para quedarte con la mitad donde está la raíz.</li>
+          <li>Calcula $E_a$ (desde la segunda iteración) y repite hasta que sea menor que la tolerancia.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej1-t">
+          <h3 class="ejercicio__titulo" id="ej1-t">Ejercicio 1: $f(x) = x^4 + 7x^3 - 7$</h3>
+          <p>Encuentra la raíz en el intervalo $[0,\, 1]$ con el método de bisección, hasta que $E_a < 1\%$.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Comprobar el cambio de signo</span>
+              $$f(0) = -7 < 0, \qquad f(1) = 1 + 7 - 7 = 1 > 0 \quad \checkmark$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Primera iteración</span>
+              $$x_r = \frac{0 + 1}{2} = 0{,}5, \qquad f(0) \cdot f(0{,}5) = (-7)(-6{,}0625) = 42{,}44 > 0 \ \Rightarrow\ x_I = 0{,}5$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Repetir y anotar todo en la tabla</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$i$</th><th>$x_I$</th><th>$x_S$</th><th>$x_r$</th><th>$f(x_I) \cdot f(x_r)$</th><th>$E_a$</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>0</td><td>1</td><td>0,5</td><td>42,4375</td><td>—</td></tr>
+                    <tr><td>2</td><td>0,5</td><td>1</td><td>0,75</td><td>22,6160</td><td>33,33 %</td></tr>
+                    <tr><td>3</td><td>0,75</td><td>1</td><td>0,875</td><td>6,4327</td><td>14,29 %</td></tr>
+                    <tr><td>4</td><td>0,875</td><td>1</td><td>0,9375</td><td>0,7927</td><td>6,67 %</td></tr>
+                    <tr><td>5</td><td>0,9375</td><td>1</td><td>0,96875</td><td>−0,1125</td><td>3,23 %</td></tr>
+                    <tr><td>6</td><td>0,9375</td><td>0,96875</td><td>0,953125</td><td>0,0523</td><td>1,64 %</td></tr>
+                    <tr class="destacada"><td>7</td><td>0,953125</td><td>0,96875</td><td>0,960938</td><td>−0,0073</td><td>0,81 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>En la iteración 5 el producto sale negativo: la raíz quedó a la izquierda, así que $x_S$ pasa a ser $0{,}96875$.</p>
+            </div>
+            <p class="respuesta">$x \approx 0{,}9609$ con $E_a = 0{,}81\% < 1\%$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno la tabla quedó en la fila 4. Aquí está completa.</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej2-t">
+          <h3 class="ejercicio__titulo" id="ej2-t">Ejercicio 2: $f(x) = x^3 - 2x - 5$</h3>
+          <p>Encuentra la raíz en $[2,\, 3]$ con bisección, hasta que $E_a < 0{,}5\%$.</p>
+          <p class="ejercicio__fuente">Datos de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Cambio de signo</span>
+              $$f(2) = 8 - 4 - 5 = -1, \qquad f(3) = 27 - 6 - 5 = 16 \quad \checkmark$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Tabla de iteraciones</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$i$</th><th>$x_I$</th><th>$x_S$</th><th>$x_r$</th><th>$f(x_r)$</th><th>$f(x_I) \cdot f(x_r)$</th><th>$E_a$</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>2</td><td>3</td><td>2,5</td><td>5,625</td><td>−5,625</td><td>—</td></tr>
+                    <tr><td>2</td><td>2</td><td>2,5</td><td>2,25</td><td>1,8906</td><td>−1,8906</td><td>11,11 %</td></tr>
+                    <tr><td>3</td><td>2</td><td>2,25</td><td>2,125</td><td>0,3457</td><td>−0,3457</td><td>5,88 %</td></tr>
+                    <tr><td>4</td><td>2</td><td>2,125</td><td>2,0625</td><td>−0,3513</td><td>0,3513</td><td>3,03 %</td></tr>
+                    <tr><td>5</td><td>2,0625</td><td>2,125</td><td>2,09375</td><td>−0,0089</td><td>0,0031</td><td>1,49 %</td></tr>
+                    <tr><td>6</td><td>2,09375</td><td>2,125</td><td>2,109375</td><td>0,1668</td><td>−0,0015</td><td>0,74 %</td></tr>
+                    <tr class="destacada"><td>7</td><td>2,09375</td><td>2,109375</td><td>2,101563</td><td>0,0786</td><td>−0,0007</td><td>0,37 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="respuesta">$x \approx 2{,}1016$ con $E_a = 0{,}37\%$</p>
+            <p>La raíz verdadera es $2{,}0946$. Bisección es <strong>segura pero lenta</strong>: con una tolerancia más pequeña se acercaría más, pero necesitaría muchas más iteraciones. Compara con Newton en el Ejercicio 4.</p>
+          </details>
+        </article>
+
+        <aside class="ojo" aria-label="Errores comunes en bisección">
+          <p class="ojo__titulo">¡Ojo!</p>
+          <ul>
+            <li>Si $f(x_I)$ y $f(x_S)$ tienen el mismo signo, el método no sirve en ese intervalo. Dibuja la función o prueba otros valores.</li>
+            <li>El producto que se mira es $f(x_I) \cdot f(x_r)$ con el $x_I$ <strong>de esa fila</strong>, no el del principio.</li>
+            <li>En la primera iteración no hay $E_a$, porque todavía no hay un valor anterior.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= 2.2 Newton-Raphson ================= -->
+      <section id="newton">
+        <h2 data-corto="2.2 Newton-Raphson">2.2 Método de Newton-Raphson</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Es mucho más rápido que bisección. Desde un punto de la curva trazamos la <strong>recta tangente</strong> y vemos dónde corta el eje $x$. Ese corte es la nueva aproximación, normalmente mucho más cerca de la raíz.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Fórmula de Newton-Raphson</p>
+          $$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$$
+        </div>
+        <p>Necesitas la <strong>derivada</strong> $f'(x)$. Recuerda: $(x^n)' = n\,x^{n-1}$, $(e^x)' = e^x$ y $(\operatorname{sen} x)' = \cos x$.</p>
+        <ol class="receta">
+          <li>Deriva la función para obtener $f'(x)$.</li>
+          <li>Elige un valor inicial $x_0$ cerca de la raíz (mira la gráfica o prueba valores).</li>
+          <li>Aplica la fórmula y calcula $E_a$.</li>
+          <li>Repite con el nuevo valor hasta que $E_a$ sea menor que la tolerancia.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej3-t">
+          <h3 class="ejercicio__titulo" id="ej3-t">Ejercicio 3: calcular $\sqrt{5}$ sin calculadora</h3>
+          <p>Aproxima $\sqrt{5}$ usando $f(x) = x^2 - 5$ y $x_0 = 2$, con 4 iteraciones.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. ¿Por qué esta función?</span>Si $x^2 - 5 = 0$, entonces $x = \sqrt{5}$. La raíz de esta ecuación es justo el número que buscamos.</div>
+            <div class="paso"><span class="paso__n">Paso 2. Derivada</span>
+              $$f'(x) = 2x$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Primera iteración</span>
+              $$x_1 = 2 - \frac{2^2 - 5}{2 \cdot 2} = 2 - \frac{-1}{4} = 2{,}25$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Tabla</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$n$</th><th>$x_n$</th><th>$f(x_n)$</th><th>$f'(x_n)$</th><th>$x_{n+1}$</th><th>$E_a$</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>2</td><td>−1</td><td>4</td><td>2,25</td><td>11,11 %</td></tr>
+                    <tr><td>1</td><td>2,25</td><td>0,0625</td><td>4,5</td><td>2,236111</td><td>0,6211 %</td></tr>
+                    <tr><td>2</td><td>2,236111</td><td>0,000193</td><td>4,472222</td><td>2,236068</td><td>0,0019 %</td></tr>
+                    <tr class="destacada"><td>3</td><td>2,236068</td><td>≈ 0</td><td>4,472136</td><td>2,236068</td><td>≈ 0 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="respuesta">$\sqrt{5} \approx 2{,}236068$</p>
+            <p>¡Con solo 3 iteraciones ya tenemos 6 decimales correctos!</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej4-t">
+          <h3 class="ejercicio__titulo" id="ej4-t">Ejercicio 4: $f(x) = x^3 - 2x - 5$</h3>
+          <p>a) Calcula $f'(x)$. b) Itera desde $x_0 = 2$ hasta que $E_a < 0{,}00001\%$. c) ¿Qué pasa si empiezas en $x_0 = 0$?</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">a) Derivada</span>
+              $$f'(x) = 3x^2 - 2$$
+            </div>
+            <div class="paso"><span class="paso__n">b) Iteraciones desde $x_0 = 2$</span>
+              $$x_1 = 2 - \frac{f(2)}{f'(2)} = 2 - \frac{-1}{10} = 2{,}1$$
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$n$</th><th>$x_n$</th><th>$f(x_n)$</th><th>$f'(x_n)$</th><th>$x_{n+1}$</th><th>$E_a$</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>2</td><td>−1</td><td>10</td><td>2,1</td><td>4,7619 %</td></tr>
+                    <tr><td>1</td><td>2,1</td><td>0,061</td><td>11,23</td><td>2,094568</td><td>0,2593 %</td></tr>
+                    <tr><td>2</td><td>2,094568</td><td>0,000186</td><td>11,161647</td><td>2,094551</td><td>0,00079 %</td></tr>
+                    <tr class="destacada"><td>3</td><td>2,094551</td><td>≈ 0</td><td>11,161438</td><td>2,094551</td><td>0,00000001 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="respuesta">$x \approx 2{,}0945515$ en solo 4 iteraciones</p>
+            <div class="paso"><span class="paso__n">c) Empezando en $x_0 = 0$</span>
+              $$x_1 = 0 - \frac{f(0)}{f'(0)} = 0 - \frac{-5}{-2} = -2{,}5$$
+              <p>¡Se alejó de la raíz! Desde $x_0 = 0$ el método da saltos de un lado a otro ($-2{,}5$; $-1{,}57$; $-0{,}50$; $-3{,}82$...) y necesita <strong>19 iteraciones</strong> para llegar a $2{,}0946$. Por eso no conviene elegir $x_0 = 0$: ahí la tangente es casi horizontal y manda el siguiente valor muy lejos.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej5-t">
+          <h3 class="ejercicio__titulo" id="ej5-t">Ejercicio 5: $f(x) = e^x - 3x$</h3>
+          <p>Aplica Newton-Raphson con $x_0 = 1$ durante 5 iteraciones.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Derivada</span>
+              $$f'(x) = e^x - 3$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Primera iteración</span>
+              $$x_1 = 1 - \frac{e - 3}{e - 3} = 1 - 1 = 0$$
+              <p>Curioso: en $x = 1$, $f$ y $f'$ valen lo mismo, así que el primer salto llega justo a 0. Como $x_1 = 0$, el error de esta iteración queda <strong>indefinido</strong> (no se puede dividir entre 0).</p>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Tabla</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$n$</th><th>$x_n$</th><th>$f(x_n)$</th><th>$f'(x_n)$</th><th>$x_{n+1}$</th><th>$E_a$</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>1</td><td>−0,281718</td><td>−0,281718</td><td>0</td><td>indefinido</td></tr>
+                    <tr><td>1</td><td>0</td><td>1</td><td>−2</td><td>0,5</td><td>100 %</td></tr>
+                    <tr><td>2</td><td>0,5</td><td>0,148721</td><td>−1,351279</td><td>0,610060</td><td>18,04 %</td></tr>
+                    <tr><td>3</td><td>0,610060</td><td>0,010362</td><td>−1,159459</td><td>0,618997</td><td>1,44 %</td></tr>
+                    <tr class="destacada"><td>4</td><td>0,618997</td><td>0,000074</td><td>−1,142936</td><td>0,619061</td><td>0,0104 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="respuesta">$x \approx 0{,}61906$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno x₃ quedó como 0,500000011. El valor correcto es 0,610060.</p>
+          </details>
+        </article>
+
+        <aside class="ojo" aria-label="Errores comunes en Newton-Raphson">
+          <p class="ojo__titulo">¡Ojo!</p>
+          <ul>
+            <li>Si $f'(x_n) = 0$, el método falla: la tangente es horizontal y nunca corta el eje $x$.</li>
+            <li>Un mal $x_0$ puede mandarte lejos o hacerte dar vueltas (lo viste en el Ejercicio 4c). Elige $x_0$ cerca de donde la gráfica cruza el eje.</li>
+            <li>Revisa bien la derivada. Un error ahí arruina todas las iteraciones.</li>
+            <li>Si trabajas con $\operatorname{sen}$ o $\cos$, la calculadora debe estar en <strong>radianes</strong>.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= Punto fijo ================= -->
+      <section id="punto-fijo">
+        <h2 data-corto="Punto fijo">Método de punto fijo (visto en clase)</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Es el método más sencillo de programar. Despejamos $x$ de la ecuación para escribirla como $x = g(x)$. Luego metemos un número en $g$, el resultado lo volvemos a meter, y así sucesivamente. Si todo va bien, los valores se quedan "fijos" en la raíz.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Iteración de punto fijo</p>
+          $$x_{n+1} = g(x_n)$$
+          <p class="formula__nombre">Condición de convergencia (cerca de la raíz)</p>
+          $$|g'(x)| < 1$$
+        </div>
+        <ol class="receta">
+          <li>Reescribe $f(x) = 0$ como $x = g(x)$ (despeja una $x$).</li>
+          <li>Elige $x_0$ y calcula $x_1 = g(x_0)$, $x_2 = g(x_1)$...</li>
+          <li>Calcula $E_a$ en cada paso y detente al llegar a la tolerancia.</li>
+          <li>Revisa que $|g'(x)| < 1$: si no se cumple, prueba otro despeje.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej6-t">
+          <h3 class="ejercicio__titulo" id="ej6-t">Ejercicio 6: $f(x) = x^2 - x - 2$</h3>
+          <p>Despeja $x = \sqrt{x + 2}$ e itera desde $x_0 = 1$ hasta que $E_a < 0{,}1\%$.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Despeje</span>
+              $$x^2 = x + 2 \ \Rightarrow\ x = \sqrt{x + 2} = g(x)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Iterar</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$n$</th><th>$x_n$</th><th>$g(x_n) = x_{n+1}$</th><th>$E_a$</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>1</td><td>1,732051</td><td>42,27 %</td></tr>
+                    <tr><td>1</td><td>1,732051</td><td>1,931852</td><td>10,34 %</td></tr>
+                    <tr><td>2</td><td>1,931852</td><td>1,982890</td><td>2,57 %</td></tr>
+                    <tr><td>3</td><td>1,982890</td><td>1,995718</td><td>0,64 %</td></tr>
+                    <tr><td>4</td><td>1,995718</td><td>1,998929</td><td>0,16 %</td></tr>
+                    <tr class="destacada"><td>5</td><td>1,998929</td><td>1,999732</td><td>0,04 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="respuesta">$x \approx 1{,}9997 \approx 2$</p>
+            <p>Comprueba: $2^2 - 2 - 2 = 0$. ✓ La raíz exacta es 2.</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej7-t">
+          <h3 class="ejercicio__titulo" id="ej7-t">Ejercicio 7: $f(x) = x^3 - x - 2$</h3>
+          <p>Usa $g(x) = (x + 2)^{1/3}$ y $x_0 = 1{,}5$ hasta que $E_a < 0{,}001\%$. Da la raíz con 5 decimales.</p>
+          <p class="ejercicio__fuente">Práctica N.º 1 de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Primera iteración</span>
+              $$x_1 = g(1{,}5) = \sqrt[3]{3{,}5} = 1{,}518294, \qquad E_a = \left| \frac{1{,}518294 - 1{,}5}{1{,}518294} \right| \cdot 100 = 1{,}2049\%$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Tabla</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$n$</th><th>$x_n$</th><th>$g(x_n)$</th><th>$E_a$</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>1,500000</td><td>1,518294</td><td>1,2049 %</td></tr>
+                    <tr><td>1</td><td>1,518294</td><td>1,520935</td><td>0,1736 %</td></tr>
+                    <tr><td>2</td><td>1,520935</td><td>1,521316</td><td>0,0250 %</td></tr>
+                    <tr><td>3</td><td>1,521316</td><td>1,521370</td><td>0,0036 %</td></tr>
+                    <tr class="destacada"><td>4</td><td>1,521370</td><td>1,521378</td><td>0,0005 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="respuesta">$x \approx 1{,}52138$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno quedó 1,52137 y algunos errores tienen la coma corrida (1,17 % en vez de 0,17 %).</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej8-t">
+          <h3 class="ejercicio__titulo" id="ej8-t">Ejercicio 8: $f(x) = e^{-x} - x$</h3>
+          <p>Con $g(x) = e^{-x}$ y $x_0 = 0$: a) haz 6 iteraciones; b) justifica si el método converge usando $g'(x)$.</p>
+          <p class="ejercicio__fuente">Práctica N.º 1 de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">a) Iteraciones</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$n$</th><th>$x_n$</th><th>$g(x_n)$</th><th>$E_a$</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>0</td><td>1</td><td>100 %</td></tr>
+                    <tr><td>1</td><td>1</td><td>0,367879</td><td>171,83 %</td></tr>
+                    <tr><td>2</td><td>0,367879</td><td>0,692201</td><td>46,85 %</td></tr>
+                    <tr><td>3</td><td>0,692201</td><td>0,500474</td><td>38,31 %</td></tr>
+                    <tr><td>4</td><td>0,500474</td><td>0,606244</td><td>17,45 %</td></tr>
+                    <tr class="destacada"><td>5</td><td>0,606244</td><td>0,545396</td><td>11,16 %</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Los valores suben y bajan, pero cada vez más cerca de un mismo número.</p>
+            </div>
+            <div class="paso"><span class="paso__n">b) ¿Converge?</span>
+              $$g'(x) = -e^{-x} \quad\Rightarrow\quad |g'(0{,}567)| = e^{-0{,}567} \approx 0{,}567 < 1$$
+              <p>Como $|g'(x)| < 1$ cerca de la raíz, el método <strong>sí converge</strong>. Si seguimos iterando llegamos a $x \approx 0{,}567143$. El signo negativo de $g'$ explica por qué los valores van alternando por arriba y por abajo.</p>
+            </div>
+            <p class="respuesta">Converge a $x \approx 0{,}5671$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno faltaba la justificación con g'(x): es la parte b).</p>
+          </details>
+        </article>
+
+        <aside class="ojo" aria-label="Errores comunes en punto fijo">
+          <p class="ojo__titulo">¡Ojo!</p>
+          <ul>
+            <li>No todos los despejes funcionan. Para $x^2 - x - 2 = 0$, el despeje $x = x^2 - 2$ <strong>diverge</strong> cerca de 2 porque $|g'(2)| = 4 > 1$.</li>
+            <li>Si $|g'(x)|$ está muy cerca de 1, el método converge muy lento. En clase vimos $g(x) = \operatorname{sen} x$: se necesitarían unas 5000 iteraciones para llegar a una tolerancia de $0{,}0001$.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= Comparación ================= -->
+      <section id="comparacion">
+        <h2 data-corto="Comparación">¿Qué método uso?</h2>
+        <div class="tabla-envoltura">
+          <table class="tabla tabla--texto">
+            <thead><tr><th>Método</th><th>Qué necesita</th><th>Velocidad</th><th>¿Siempre funciona?</th></tr></thead>
+            <tbody>
+              <tr><td>Bisección</td><td>Un intervalo con cambio de signo</td><td>Lenta</td><td>Sí, si hay cambio de signo</td></tr>
+              <tr><td>Newton-Raphson</td><td>La derivada y un $x_0$ cercano</td><td>Muy rápida</td><td>No: falla si $f'(x) = 0$ o si $x_0$ está lejos</td></tr>
+              <tr><td>Punto fijo</td><td>Un despeje $x = g(x)$ con $|g'(x)| < 1$</td><td>Variable</td><td>No: depende del despeje</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Una estrategia muy usada: hacer unas pocas iteraciones de bisección para acercarse a la raíz y luego terminar con Newton-Raphson.</p>
+      </section>
+
+      <!-- ================= Calculadora ================= -->
+      <section id="calculadora">
+        <h2 data-corto="Calculadora">Calculadora de raíces</h2>
+        <p>Escribe tu función y elige el método. Verás el primer paso desarrollado, la tabla de iteraciones y la gráfica.</p>
+        <details class="ayuda-escritura">
+          <summary>¿Cómo escribo las funciones?</summary>
+          <ul>
+            <li>Potencias con <code>^</code>: <code>x^3</code>, <code>(x+2)^(1/3)</code></li>
+            <li>Multiplicación: <code>3x</code> o <code>3*x</code></li>
+            <li>Exponencial: <code>e^x</code>, <code>e^(-x)</code> · Logaritmo natural: <code>ln(x)</code></li>
+            <li>Raíz cuadrada: <code>raiz(x)</code> · Trigonométricas (en radianes): <code>sen(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></li>
+            <li>Constantes: <code>pi</code> y <code>e</code> · Decimales con coma o punto: <code>2,5</code> o <code>2.5</code></li>
+          </ul>
+        </details>
+
+        <div class="calc">
+          <div class="pestanas" role="tablist" aria-label="Método">
+            <button type="button" role="tab" id="tab-bis" aria-controls="panel-bis" aria-selected="true">Bisección</button>
+            <button type="button" role="tab" id="tab-new" aria-controls="panel-new" aria-selected="false">Newton-Raphson</button>
+            <button type="button" role="tab" id="tab-pf" aria-controls="panel-pf" aria-selected="false">Punto fijo</button>
+          </div>
+
+          <div role="tabpanel" id="panel-bis" aria-labelledby="tab-bis">
+            <form id="rb-form">
+              <div class="calc__campos">
+                <div class="campo campo--ancho">
+                  <label for="rb-f">Función $f(x)$</label>
+                  <input id="rb-f" value="x^4 + 7x^3 - 7" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="campo">
+                  <label for="rb-a">$x_I$ (inferior)</label>
+                  <input id="rb-a" inputmode="decimal" value="0" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="rb-b">$x_S$ (superior)</label>
+                  <input id="rb-b" inputmode="decimal" value="1" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="rb-tol">Tolerancia $E_a$ (%)</label>
+                  <input id="rb-tol" inputmode="decimal" value="1" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="rb-max">Máximo de iteraciones</label>
+                  <input id="rb-max" type="number" min="1" max="500" value="50">
+                </div>
+              </div>
+              <button class="boton" type="submit">Calcular con bisección</button>
+            </form>
+            <div class="calc__resultado" id="rb-salida" aria-live="polite"></div>
+            <canvas class="lienzo" id="rb-grafica" role="img" aria-label="Gráfica de f(x) con el intervalo y los puntos medios"></canvas>
+          </div>
+
+          <div role="tabpanel" id="panel-new" aria-labelledby="tab-new" hidden>
+            <form id="rn-form">
+              <div class="calc__campos">
+                <div class="campo campo--ancho">
+                  <label for="rn-f">Función $f(x)$</label>
+                  <input id="rn-f" value="x^3 - 2x - 5" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="campo campo--ancho">
+                  <label for="rn-df">Derivada $f'(x)$ (opcional)</label>
+                  <input id="rn-df" value="" placeholder="Déjalo vacío y se calcula sola" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="campo">
+                  <label for="rn-x0">Valor inicial $x_0$</label>
+                  <input id="rn-x0" inputmode="decimal" value="2" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="rn-tol">Tolerancia $E_a$ (%)</label>
+                  <input id="rn-tol" inputmode="decimal" value="0,00001" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="rn-max">Máximo de iteraciones</label>
+                  <input id="rn-max" type="number" min="1" max="500" value="50">
+                </div>
+              </div>
+              <button class="boton" type="submit">Calcular con Newton-Raphson</button>
+            </form>
+            <div class="calc__resultado" id="rn-salida" aria-live="polite"></div>
+            <canvas class="lienzo" id="rn-grafica" role="img" aria-label="Gráfica de f(x) con las rectas tangentes de Newton-Raphson"></canvas>
+          </div>
+
+          <div role="tabpanel" id="panel-pf" aria-labelledby="tab-pf" hidden>
+            <form id="rp-form">
+              <div class="calc__campos">
+                <div class="campo campo--ancho">
+                  <label for="rp-g">Despeje $g(x)$ en $x = g(x)$</label>
+                  <input id="rp-g" value="(x+2)^(1/3)" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="campo">
+                  <label for="rp-x0">Valor inicial $x_0$</label>
+                  <input id="rp-x0" inputmode="decimal" value="1,5" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="rp-tol">Tolerancia $E_a$ (%)</label>
+                  <input id="rp-tol" inputmode="decimal" value="0,001" autocomplete="off">
+                </div>
+                <div class="campo">
+                  <label for="rp-max">Máximo de iteraciones</label>
+                  <input id="rp-max" type="number" min="1" max="500" value="100">
+                </div>
+              </div>
+              <button class="boton" type="submit">Calcular con punto fijo</button>
+            </form>
+            <div class="calc__resultado" id="rp-salida" aria-live="polite"></div>
+            <canvas class="lienzo" id="rp-grafica" role="img" aria-label="Gráfica de y = x y y = g(x) con el diagrama de telaraña"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Mini-quiz ================= -->
+      <section id="quiz">
+        <h2 data-corto="Mini-quiz">Mini-quiz: ¿cuánto aprendiste?</h2>
+        <p>Son 8 preguntas. Al elegir una respuesta verás al instante si es correcta y por qué.</p>
+        <div class="quiz" data-quiz="tema2"></div>
+      </section>
+
+      <nav class="nav-temas" aria-label="Navegación entre temas">
+        <a href="tema-1-errores.html">Tema 1: Teoría de errores</a>
+        <a href="tema-3-sistemas.html">Tema 3: Sistemas de ecuaciones</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="pie">
+    <div class="pie__fila">
+      <p>Álgebra II, Unifranz. Trabajo grupal del 2do semestre de Ingeniería de Sistemas, 2026.</p>
+      <p>Hecho con HTML, CSS y JavaScript. Fórmulas con <a href="https://katex.org" rel="noopener">KaTeX</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

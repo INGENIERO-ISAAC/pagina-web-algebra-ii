@@ -79,6 +79,11 @@
       this.capas.push({ tipo: "poligono", v: vertices, o: opciones || {} });
       return this;
     }
+    /* Línea quebrada que une puntos en orden [[x,y], ...] */
+    linea(puntos, opciones) {
+      this.capas.push({ tipo: "linea", lista: puntos, o: opciones || {} });
+      return this;
+    }
     /* Línea vertical en x (por ejemplo, para marcar una raíz) */
     vertical(x, opciones) {
       this.capas.push({ tipo: "recta", a: 1, b: 0, c: x, o: Object.assign({ discontinua: true }, opciones || {}) });
@@ -218,6 +223,25 @@
       ctx.stroke();
       ctx.restore();
       if (c.o.etiqueta) this._leyenda(c.o.etiqueta, color);
+    }
+
+    _linea(c, color) {
+      if (!c.lista || c.lista.length < 2) return;
+      const ctx = this.ctx;
+      const self = this;
+      ctx.save();
+      this._recortar();
+      ctx.strokeStyle = c.o.color || color;
+      ctx.lineWidth = c.o.grosor || 1.5;
+      if (c.o.discontinua) ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      c.lista.forEach(function (p, k) {
+        const X = self._px(p[0]), Y = self._py(p[1]);
+        if (k) ctx.lineTo(X, Y); else ctx.moveTo(X, Y);
+      });
+      ctx.stroke();
+      ctx.restore();
+      if (c.o.etiqueta) this._leyenda(c.o.etiqueta, c.o.color || color);
     }
 
     _poligono(c, color) {
