@@ -272,3 +272,65 @@ window.PREGUNTAS.tema4 = [
     exp: "El rango es el número de filas que no son de ceros después de escalonar: 2."
   }
 ];
+
+/* ---------------- Tema 5: Interpolación ---------------- */
+window.PREGUNTAS.tema5 = [
+  {
+    p: "¿Qué es interpolar?",
+    ops: [
+      "Estimar un valor que está entre datos conocidos de una tabla",
+      "Calcular la raíz de una ecuación",
+      "Resolver un sistema de ecuaciones",
+      "Redondear un número"
+    ],
+    ok: 0,
+    exp: "Interpolar es estimar valores <em>dentro</em> del rango de la tabla. Si el valor está <em>fuera</em> del rango, se llama extrapolar."
+  },
+  {
+    p: "Con los puntos $(2,\\ 8)$ y $(4,\\ 14)$, ¿cuánto vale $y$ en $x = 3$ por interpolación lineal?",
+    ops: ["$11$", "$10$", "$12$", "$22$"],
+    ok: 0,
+    exp: "$m = \\dfrac{14 - 8}{4 - 2} = 3$, así que $y = 8 + 3(3 - 2) = 11$."
+  },
+  {
+    p: "Si la tabla va de $x = 2$ a $x = 12$ y quieres estimar $y$ en $x = 16$, ¿qué estás haciendo?",
+    ops: ["Una extrapolación", "Una interpolación", "Una diferencia dividida", "Un redondeo"],
+    ok: 0,
+    exp: "16 está fuera de la tabla, así que es una extrapolación: suponemos que la tendencia sigue igual. Es menos confiable que interpolar."
+  },
+  {
+    p: "Calcula la diferencia dividida $f[x_0, x_1]$ con $(x_0, f_0) = (0,\\ 1)$ y $(x_1, f_1) = (1,\\ -10)$.",
+    ops: ["$-11$", "$-9$", "$11$", "$-10$"],
+    ok: 0,
+    exp: "$f[x_0, x_1] = \\dfrac{f_1 - f_0}{x_1 - x_0} = \\dfrac{-10 - 1}{1 - 0} = -11$."
+  },
+  {
+    p: "Con 4 puntos, ¿de qué grado (como máximo) es el polinomio de interpolación?",
+    ops: ["3", "4", "2", "5"],
+    ok: 0,
+    exp: "Con $n$ puntos se obtiene un polinomio de grado $n - 1$ como máximo. Con 4 puntos, grado 3."
+  },
+  {
+    p: "En Lagrange, ¿cuánto vale $L_0(x)$ cuando $x = x_0$?",
+    ops: ["$1$", "$0$", "$f(x_0)$", "Depende de los datos"],
+    ok: 0,
+    exp: "Cada $L_i(x)$ vale 1 en su propio punto $x_i$ y 0 en todos los demás. Por eso $P(x_i) = f(x_i)$."
+  },
+  {
+    p: "¿Dónde se leen los coeficientes $b_0, b_1, b_2, \\ldots$ del polinomio de Newton?",
+    ops: [
+      "En la diagonal superior de la tabla de diferencias divididas (el primer valor de cada columna)",
+      "En la última fila de la tabla",
+      "En la columna de los $x$",
+      "Se adivinan y luego se verifican"
+    ],
+    ok: 0,
+    exp: "$b_0 = f(x_0)$, $b_1 = f[x_0, x_1]$, $b_2 = f[x_0, x_1, x_2]$, etc.: el primer valor de cada orden."
+  },
+  {
+    p: "Los puntos $(10,\\ 4)$, $(20,\\ 7)$ y $(30,\\ 12)$ dan $P(x) = 0{,}01x^2 + 3$. ¿Cuánto vale $P(25)$?",
+    ops: ["$9{,}25$", "$9{,}5$", "$8{,}25$", "$28$"],
+    ok: 0,
+    exp: "$P(25) = 0{,}01 \\cdot 625 + 3 = 6{,}25 + 3 = 9{,}25$."
+  }
+];

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tema 5: Interpolación | Álgebra II</title>
+  <meta name="description" content="Interpolación lineal y extrapolación, diferencias divididas, polinomio de Newton e interpolación de Lagrange, con ejercicios resueltos, calculadora con gráfica y quiz.">
+  <link rel="icon" type="image/png" href="../img/logo-unifranz.png">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script defer src="../vendor/katex/katex.min.js"></script>
+  <script defer src="../vendor/katex/auto-render.min.js"></script>
+  <script defer src="../js/comun.js"></script>
+  <script defer src="../js/fraccion.js"></script>
+  <script defer src="../js/grafica.js"></script>
+  <script defer src="../js/preguntas.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/calc-interpolacion.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <a class="cabecera__marca" href="../index.html" aria-label="Inicio: Álgebra II, Unifranz">
+        <img src="../img/logo-unifranz.png" alt="Unifranz" width="118" height="51">
+        <span class="cabecera__materia">Álgebra II</span>
+      </a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="tema-1-errores.html">1 Errores</a>
+        <a href="tema-2-no-lineales.html">2 No lineales</a>
+        <a href="tema-3-sistemas.html">3 Sistemas</a>
+        <a href="tema-4-matrices.html">4 Matrices</a>
+        <a href="tema-5-interpolacion.html" aria-current="page">5 Interpolación</a>
+        <a href="tema-6-programacion-lineal.html">6 Prog. lineal</a>
+        <a href="../quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hoja tema-cabecera">
+    <p class="nota-mano">Tema 5</p>
+    <h1>Interpolación</h1>
+    <p>Muchas veces solo tenemos una tabla de datos medidos: la memoria que usa un servidor cada 2 minutos, la temperatura cada hora… ¿Y si queremos saber qué pasó <em>entre</em> dos mediciones? Interpolar es encontrar una función que pase por todos los puntos y usarla para estimar los valores que faltan.</p>
+  </div>
+
+  <div class="tema-layout">
+    <nav class="indice" aria-label="Secciones del tema">
+      <details open>
+        <summary>En este tema</summary>
+        <ol data-indice></ol>
+      </details>
+    </nav>
+
+    <main class="contenido" id="contenido">
+
+      <!-- ================= Idea ================= -->
+      <section id="idea">
+        <h2 data-corto="¿Qué es interpolar?">¿Qué es interpolar?</h2>
+        <div class="idea">
+          <p><strong>Interpolar</strong> es estimar un valor que está <strong>dentro</strong> del rango de la tabla. <strong>Extrapolar</strong> es estimar un valor que está <strong>fuera</strong> (antes del primero o después del último dato). Extrapolar es más arriesgado: suponemos que la tendencia sigue igual.</p>
+        </div>
+        <p>Con $n$ puntos siempre existe un único polinomio de grado $n - 1$ (o menos) que pasa por todos ellos. Los métodos de este tema son distintas formas de encontrarlo:</p>
+        <ul>
+          <li><strong>Lineal:</strong> une dos puntos con una recta.</li>
+          <li><strong>Newton:</strong> arma el polinomio con una tabla de diferencias divididas.</li>
+          <li><strong>Lagrange:</strong> arma el polinomio sumando "piezas" $L_i(x)$, una por punto.</li>
+        </ul>
+      </section>
+
+      <!-- ================= Lineal ================= -->
+      <section id="lineal">
+        <h2 data-corto="Interpolación lineal">Interpolación lineal y extrapolación (vista en clase)</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Si entre dos puntos los datos cambian "parejo", basta con unirlos con una recta y leer el valor sobre ella. Es lo mismo que la ecuación de la recta que viste en el colegio.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Interpolación lineal entre $(x_0, y_0)$ y $(x_1, y_1)$</p>
+          $$y = y_0 + \frac{y_1 - y_0}{x_1 - x_0}\,(x - x_0)$$
+          <p>La fracción es la <strong>pendiente</strong> $m$: cuánto sube $y$ por cada unidad que avanza $x$.</p>
+        </div>
+
+        <article class="ejercicio" aria-labelledby="ej1-t">
+          <h3 class="ejercicio__titulo" id="ej1-t">Ejercicio 1: memoria RAM de un servidor</h3>
+          <p>La tabla muestra la memoria usada por un servidor:</p>
+          <div class="tabla-envoltura">
+            <table class="tabla">
+              <thead><tr><th>Tiempo (min)</th><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td></tr></thead>
+              <tbody><tr><th>Memoria (GB)</th><td>8</td><td>14</td><td>20</td><td>26</td><td>32</td><td>38</td></tr></tbody>
+            </table>
+          </div>
+          <p>a) Halla la pendiente y la recta. b) Estima la memoria a los 5 y a los 9 minutos. c) Estima la memoria a los 16 minutos.</p>
+          <p class="ejercicio__fuente">Trabajo grupal de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Pendiente con $(2,\ 8)$ y $(4,\ 14)$</span>
+              $$m = \frac{14 - 8}{4 - 2} = \frac{6}{2} = 3 \ \text{GB por minuto}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Término independiente, reemplazando $(2,\ 8)$ en $y = mx + b$</span>
+              $$8 = 3(2) + b \ \Rightarrow\ b = 2 \qquad\Longrightarrow\qquad y = 3x + 2$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Interpolar en $x = 5$ (entre 4 y 6) y en $x = 9$ (entre 8 y 10)</span>
+              $$y(5) = 14 + \frac{20 - 14}{6 - 4}(5 - 4) = 14 + 3 = 17 \qquad y(9) = 26 + \frac{32 - 26}{10 - 8}(9 - 8) = 29$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Extrapolar en $x = 16$ (fuera de la tabla)</span>
+              $$y(16) = 3(16) + 2 = 50$$
+            </div>
+            <p class="respuesta">$y = 3x + 2$; a los 5 min: 17 GB; a los 9 min: 29 GB; a los 16 min: 50 GB (extrapolado)</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej2-t">
+          <h3 class="ejercicio__titulo" id="ej2-t">Ejercicio 2: transferencia de datos en una red</h3>
+          <p>En 2 segundos se transfirieron 80 MB, en 4 s 140 MB y en 6 s 200 MB. ¿Cuántos MB se transfirieron a los 5 segundos?</p>
+          <p class="ejercicio__fuente">Trabajo grupal de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Velocidad (pendiente)</span>
+              $$m = \frac{140 - 80}{4 - 2} = \frac{60}{2} = 30 \ \text{MB/s} \qquad 80 = 30(2) + b \ \Rightarrow\ b = 20$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Interpolar entre 4 y 6 segundos</span>
+              $$y(5) = 140 + \frac{200 - 140}{6 - 4}(5 - 4) = 140 + 30 = 170$$
+            </div>
+            <p class="respuesta">170 MB a los 5 segundos</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 5.1 Diferencias divididas ================= -->
+      <section id="diferencias">
+        <h2 data-corto="5.1 Diferencias divididas">5.1 Diferencias divididas</h2>
+        <div class="idea">
+          <p><strong>¿Qué son?</strong> Son "pendientes de pendientes". La de 1.er orden es la pendiente entre dos puntos (como en la interpolación lineal). La de 2.º orden mide cómo cambia esa pendiente, y así sucesivamente. Se ordenan en una tabla en forma de escalera.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Primer orden</p>
+          $$f[x_i, x_j] = \frac{f(x_j) - f(x_i)}{x_j - x_i}$$
+          <p class="formula__nombre">Segundo orden (y así para los siguientes)</p>
+          $$f[x_i, x_j, x_k] = \frac{f[x_j, x_k] - f[x_i, x_j]}{x_k - x_i}$$
+          <p>Arriba: la resta de las dos diferencias anteriores. Abajo: la resta del <strong>último</strong> $x$ menos el <strong>primero</strong> que intervienen.</p>
+        </div>
+
+        <article class="ejercicio" aria-labelledby="ej3-t">
+          <h3 class="ejercicio__titulo" id="ej3-t">Ejercicio 3: tabla de diferencias divididas</h3>
+          <p>Arma la tabla de diferencias divididas para estos datos:</p>
+          <div class="tabla-envoltura">
+            <table class="tabla">
+              <tbody>
+                <tr><th>$x$</th><td>−1</td><td>0</td><td>1</td><td>2</td></tr>
+                <tr><th>$y$</th><td>0</td><td>1</td><td>−10</td><td>−15</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Primer orden (de dos en dos)</span>
+              $$\begin{array}{l} f[x_0, x_1] = \dfrac{1 - 0}{0 - (-1)} = 1 \\[12pt] f[x_1, x_2] = \dfrac{-10 - 1}{1 - 0} = -11 \\[12pt] f[x_2, x_3] = \dfrac{-15 - (-10)}{2 - 1} = -5 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Segundo orden (de tres en tres)</span>
+              $$\begin{array}{l} f[x_0, x_1, x_2] = \dfrac{-11 - 1}{1 - (-1)} = \dfrac{-12}{2} = -6 \\[12pt] f[x_1, x_2, x_3] = \dfrac{-5 - (-11)}{2 - 0} = \dfrac{6}{2} = 3 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Tercer orden (los cuatro puntos)</span>
+              $$f[x_0, x_1, x_2, x_3] = \frac{3 - (-6)}{2 - (-1)} = \frac{9}{3} = 3$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. La tabla completa (en la diagonal, los coeficientes de Newton)</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>$j$</th><th>$x_j$</th><th>$f(x_j)$</th><th>1.er orden</th><th>2.º orden</th><th>3.er orden</th></tr></thead>
+                  <tbody>
+                    <tr><td>0</td><td>−1</td><td class="celda-b">0</td><td></td><td></td><td></td></tr>
+                    <tr><td>1</td><td>0</td><td>1</td><td class="celda-b">1</td><td></td><td></td></tr>
+                    <tr><td>2</td><td>1</td><td>−10</td><td>−11</td><td class="celda-b">−6</td><td></td></tr>
+                    <tr><td>3</td><td>2</td><td>−15</td><td>−5</td><td>3</td><td class="celda-b">3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p class="respuesta">$b_0 = 0,\ b_1 = 1,\ b_2 = -6,\ b_3 = 3$</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 5.2 Newton ================= -->
+      <section id="newton">
+        <h2 data-corto="5.2 Polinomio de Newton">5.2 Polinomio de interpolación de Newton</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Con los coeficientes de la tabla de diferencias armamos el polinomio que pasa por todos los puntos. Una ventaja: si llega un dato nuevo, solo se agrega una fila a la tabla y un término más al polinomio.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Polinomio de Newton</p>
+          $$P_n(x) = b_0 + b_1(x - x_0) + b_2(x - x_0)(x - x_1) + \cdots + b_n(x - x_0)(x - x_1)\cdots(x - x_{n-1})$$
+          <p>$b_0 = f(x_0)$, $\ b_1 = f[x_0, x_1]$, $\ b_2 = f[x_0, x_1, x_2]$, … (la diagonal de la tabla).</p>
+        </div>
+        <ol class="receta">
+          <li>Ordena los datos y arma la tabla de diferencias divididas.</li>
+          <li>Toma los coeficientes $b_0, b_1, \ldots$ de la diagonal.</li>
+          <li>Escribe el polinomio con la fórmula y, si lo piden, desarróllalo.</li>
+          <li>Reemplaza el valor de $x$ que quieres estimar.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej4-t">
+          <h3 class="ejercicio__titulo" id="ej4-t">Ejercicio 4: el polinomio y dos estimaciones</h3>
+          <p>Con la tabla del Ejercicio 3, halla el polinomio de Newton y calcula $y$ para $x = 1{,}2$ y $x = -2{,}78$.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Reemplazar los coeficientes $b_0 = 0$, $b_1 = 1$, $b_2 = -6$, $b_3 = 3$</span>
+              $$P_3(x) = 0 + 1(x + 1) - 6(x + 1)x + 3(x + 1)x(x - 1)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Desarrollar cada término</span>
+              $$\begin{array}{l} 1(x + 1) = x + 1 \\[4pt] -6(x + 1)x = -6x^2 - 6x \\[4pt] 3(x + 1)x(x - 1) = 3x(x^2 - 1) = 3x^3 - 3x \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Juntar términos semejantes</span>
+              $$P_3(x) = 3x^3 - 6x^2 + (1 - 6 - 3)x + 1 = 3x^3 - 6x^2 - 8x + 1$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Evaluar en $x = 1{,}2$ (interpolación: está entre 1 y 2)</span>
+              $$P(1{,}2) = 3(1{,}728) - 6(1{,}44) - 8(1{,}2) + 1 = 5{,}184 - 8{,}64 - 9{,}6 + 1 = -12{,}056$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 5. Evaluar en $x = -2{,}78$ (extrapolación: está antes de −1)</span>
+              $$P(-2{,}78) = 3(-21{,}484952) - 6(7{,}7284) - 8(-2{,}78) + 1 \approx -87{,}5853$$
+            </div>
+            <p class="respuesta">$P_3(x) = 3x^3 - 6x^2 - 8x + 1$; $\ P(1{,}2) = -12{,}056$; $\ P(-2{,}78) \approx -87{,}5853$</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= Lagrange ================= -->
+      <section id="lagrange">
+        <h2 data-corto="Lagrange">Interpolación de Lagrange (vista en clase)</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Da el mismo polinomio que Newton, pero sin tabla. Para cada punto se arma una pieza $L_i(x)$ que vale <strong>1</strong> en su propio punto y <strong>0</strong> en todos los demás. Luego cada pieza se multiplica por su $f(x_i)$ y se suman.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Polinomio de Lagrange</p>
+          $$P_n(x) = \sum_{i=0}^{n} f(x_i)\,L_i(x), \qquad L_i(x) = \prod_{\substack{j=0 \\ j \neq i}}^{n} \frac{x - x_j}{x_i - x_j}$$
+          <p>En palabras: arriba van todos los factores $(x - x_j)$ <strong>menos</strong> el del punto $i$; abajo, lo mismo pero cambiando $x$ por $x_i$.</p>
+        </div>
+
+        <article class="ejercicio" aria-labelledby="ej5-t">
+          <h3 class="ejercicio__titulo" id="ej5-t">Ejercicio 5: Lagrange con tres puntos</h3>
+          <p>Halla el polinomio que pasa por $(0,\ 1)$, $(1,\ 3)$ y $(2,\ 0)$.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. $L_0(x)$: se saltan los factores de $x_0 = 0$</span>
+              $$L_0(x) = \frac{(x - 1)(x - 2)}{(0 - 1)(0 - 2)} = \frac{x^2 - 3x + 2}{2}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. $L_1(x)$: se saltan los de $x_1 = 1$</span>
+              $$L_1(x) = \frac{(x - 0)(x - 2)}{(1 - 0)(1 - 2)} = \frac{x^2 - 2x}{-1} = -x^2 + 2x$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. $L_2(x)$: se saltan los de $x_2 = 2$</span>
+              $$L_2(x) = \frac{(x - 0)(x - 1)}{(2 - 0)(2 - 1)} = \frac{x^2 - x}{2}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Sumar (el último término se anula porque $f(x_2) = 0$)</span>
+              $$P(x) = 1 \cdot \frac{x^2 - 3x + 2}{2} + 3(-x^2 + 2x) + 0 \cdot L_2(x) = \frac{1}{2}x^2 - \frac{3}{2}x + 1 - 3x^2 + 6x$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 5. Simplificar y comprobar</span>
+              $$P(x) = -\frac{5}{2}x^2 + \frac{9}{2}x + 1 \qquad P(1) = -\frac{5}{2} + \frac{9}{2} + 1 = 3 \ \checkmark$$
+            </div>
+            <p class="respuesta">$P(x) = -\frac{5}{2}x^2 + \frac{9}{2}x + 1$</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej6-t">
+          <h3 class="ejercicio__titulo" id="ej6-t">Ejercicio 6: predecir el consumo de memoria</h3>
+          <p>Un servidor usa 4 GB a los 10 minutos, 7 GB a los 20 y 12 GB a los 30. Estima la memoria a los 25 minutos con Lagrange.</p>
+          <p class="ejercicio__fuente">Problema 1 del trabajo grupal de los apuntes.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Las tres piezas</span>
+              $$\begin{array}{l} L_0(x) = \dfrac{(x - 20)(x - 30)}{(10 - 20)(10 - 30)} = \dfrac{x^2 - 50x + 600}{200} \\[14pt] L_1(x) = \dfrac{(x - 10)(x - 30)}{(20 - 10)(20 - 30)} = \dfrac{x^2 - 40x + 300}{-100} \\[14pt] L_2(x) = \dfrac{(x - 10)(x - 20)}{(30 - 10)(30 - 20)} = \dfrac{x^2 - 30x + 200}{200} \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Sumar por partes: $x^2$, $x$ y números</span>
+              $$\begin{array}{l} x^2: \ \frac{4}{200} - \frac{7}{100} + \frac{12}{200} = 0{,}02 - 0{,}07 + 0{,}06 = 0{,}01 \\[8pt] x: \ \frac{4(-50)}{200} - \frac{7(-40)}{100} + \frac{12(-30)}{200} = -1 + 2{,}8 - 1{,}8 = 0 \\[8pt] \text{números}: \ \frac{4(600)}{200} - \frac{7(300)}{100} + \frac{12(200)}{200} = 12 - 21 + 12 = 3 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Polinomio y estimación</span>
+              $$P(x) = 0{,}01x^2 + 3 \qquad P(25) = 0{,}01(625) + 3 = 9{,}25$$
+            </div>
+            <p class="respuesta">A los 25 minutos se estiman 9,25 GB</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno, L₁ se pasó a limpio como (−x² − 40x − 300)/−100: los signos de arriba deben ser x² − 40x + 300.</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej7-t">
+          <h3 class="ejercicio__titulo" id="ej7-t">Ejercicio 7: Lagrange con cuatro puntos decimales</h3>
+          <p>Con los puntos $(1{,}5;\ -5)$, $(2{,}7;\ 2)$, $(5{,}6;\ -2)$ y $(7{,}2;\ 10)$, estima $f(3{,}5)$.</p>
+          <p class="ejercicio__fuente">Problema 3 del trabajo grupal de los apuntes.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Denominadores de cada $L_i$</span>
+              $$\begin{array}{l} L_0: \ (1{,}5 - 2{,}7)(1{,}5 - 5{,}6)(1{,}5 - 7{,}2) = -28{,}044 \\[4pt] L_1: \ (2{,}7 - 1{,}5)(2{,}7 - 5{,}6)(2{,}7 - 7{,}2) = 15{,}66 \\[4pt] L_2: \ (5{,}6 - 1{,}5)(5{,}6 - 2{,}7)(5{,}6 - 7{,}2) = -19{,}024 \\[4pt] L_3: \ (7{,}2 - 1{,}5)(7{,}2 - 2{,}7)(7{,}2 - 5{,}6) = 41{,}04 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Atajo: evaluar cada $L_i$ directamente en $x = 3{,}5$</span>
+              $$\begin{array}{l} L_0(3{,}5) = \dfrac{(0{,}8)(-2{,}1)(-3{,}7)}{-28{,}044} \approx -0{,}22165 \\[12pt] L_1(3{,}5) = \dfrac{(2)(-2{,}1)(-3{,}7)}{15{,}66} \approx 0{,}99234 \\[12pt] L_2(3{,}5) = \dfrac{(2)(0{,}8)(-3{,}7)}{-19{,}024} \approx 0{,}31119 \\[12pt] L_3(3{,}5) = \dfrac{(2)(0{,}8)(-2{,}1)}{41{,}04} \approx -0{,}08187 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Sumar $f(x_i) \cdot L_i(3{,}5)$</span>
+              $$P(3{,}5) = -5(-0{,}22165) + 2(0{,}99234) - 2(0{,}31119) + 10(-0{,}08187) \approx 1{,}6518$$
+            </div>
+            <p class="respuesta">$f(3{,}5) \approx 1{,}6518$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno el denominador de L₂ quedó −21,402; el correcto es (4,1)(2,9)(−1,6) = −19,024.</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= Comparación ================= -->
+      <section id="comparacion">
+        <h2 data-corto="Comparación">¿Qué método uso?</h2>
+        <div class="tabla-envoltura">
+          <table class="tabla tabla--texto">
+            <thead><tr><th>Método</th><th>Lo mejor</th><th>Cuidado con</th></tr></thead>
+            <tbody>
+              <tr><td>Lineal</td><td>Rápido; ideal si los datos crecen de forma pareja</td><td>Si los datos forman una curva, el error crece</td></tr>
+              <tr><td>Newton</td><td>Ordenado; si llega un punto nuevo, se agrega un término</td><td>Hay que armar bien la tabla (restas en el orden correcto)</td></tr>
+              <tr><td>Lagrange</td><td>Directo, sin tabla; fácil de evaluar en un solo valor</td><td>Muchas cuentas al desarrollar; si llega un punto nuevo hay que rehacerlo todo</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <aside class="ojo" aria-label="Errores comunes en interpolación">
+          <p class="ojo__titulo">¡Ojo!</p>
+          <ul>
+            <li>Newton y Lagrange dan <strong>el mismo polinomio</strong>: si te salen distintos, hay un error de cuentas.</li>
+            <li>Comprueba siempre que $P(x_i) = f(x_i)$ en al menos un punto de la tabla.</li>
+            <li>Extrapolar lejos de la tabla puede dar valores absurdos: el polinomio no "sabe" qué pasa afuera.</li>
+            <li>En las diferencias divididas, el denominador es el último $x$ menos el primero del grupo, no dos vecinos.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= Calculadora ================= -->
+      <section id="calculadora">
+        <h2 data-corto="Calculadora">Calculadora de interpolación</h2>
+        <p>Escribe los valores de $x$ y de $y$ separados por punto y coma (<code>;</code>), por ejemplo <code>1,5; 2,7; 5,6</code>. Luego indica en qué $x$ quieres estimar.</p>
+
+        <div class="calc">
+          <div class="pestanas" role="tablist" aria-label="Método">
+            <button type="button" role="tab" id="tab-lineal" aria-controls="panel-lineal" aria-selected="true">Lineal</button>
+            <button type="button" role="tab" id="tab-newton" aria-controls="panel-newton" aria-selected="false">Newton</button>
+            <button type="button" role="tab" id="tab-lagrange" aria-controls="panel-lagrange" aria-selected="false">Lagrange</button>
+          </div>
+          <div role="tabpanel" id="panel-lineal" aria-labelledby="tab-lineal"><p class="calc__ayuda">Une con una recta los dos puntos entre los que está x. Si x está fuera de la tabla, extrapola con los dos puntos del extremo.</p></div>
+          <div role="tabpanel" id="panel-newton" aria-labelledby="tab-newton" hidden><p class="calc__ayuda">Tabla de diferencias divididas, polinomio de Newton y su evaluación.</p></div>
+          <div role="tabpanel" id="panel-lagrange" aria-labelledby="tab-lagrange" hidden><p class="calc__ayuda">Cada pieza Lᵢ(x), el polinomio sumado y su evaluación.</p></div>
+
+          <form id="pi-form">
+            <div class="calc__campos">
+              <div class="campo campo--ancho">
+                <label for="pi-x">Valores de $x$</label>
+                <input id="pi-x" inputmode="decimal" value="2; 4; 6; 8; 10; 12" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="campo campo--ancho">
+                <label for="pi-y">Valores de $y$</label>
+                <input id="pi-y" inputmode="decimal" value="8; 14; 20; 26; 32; 38" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="campo">
+                <label for="pi-valor">Estimar en $x =$</label>
+                <input id="pi-valor" inputmode="decimal" value="5" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <div class="ejemplos">
+              <span>Cargar ejemplo:</span>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="ram">RAM (Ej. 1)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="extra">Extrapolar a 16</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="newton">Newton (Ej. 4)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="lag3">Lagrange (Ej. 5)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="memoria">Memoria (Ej. 6)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="lag4">4 puntos (Ej. 7)</button>
+            </div>
+            <p><button class="boton" type="submit">Calcular</button></p>
+          </form>
+          <canvas class="lienzo" id="pi-grafica" role="img" aria-label="Gráfica de los puntos de la tabla y del polinomio de interpolación, con el valor estimado marcado"></canvas>
+          <div class="calc__resultado" id="pi-salida" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= Mini-quiz ================= -->
+      <section id="quiz">
+        <h2 data-corto="Mini-quiz">Mini-quiz: ¿cuánto aprendiste?</h2>
+        <p>Son 8 preguntas. Al elegir una respuesta verás al instante si es correcta y por qué.</p>
+        <div class="quiz" data-quiz="tema5"></div>
+      </section>
+
+      <nav class="nav-temas" aria-label="Navegación entre temas">
+        <a href="tema-4-matrices.html">Tema 4: Métodos numéricos sobre matrices</a>
+        <a href="tema-6-programacion-lineal.html">Tema 6: Programación lineal</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="pie">
+    <div class="pie__fila">
+      <p>Álgebra II, Unifranz. Trabajo grupal del 2do semestre de Ingeniería de Sistemas, 2026.</p>
+      <p>Hecho con HTML, CSS y JavaScript. Fórmulas con <a href="https://katex.org" rel="noopener">KaTeX</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

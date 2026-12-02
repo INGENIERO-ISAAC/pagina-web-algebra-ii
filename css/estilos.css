@@ -579,3 +579,7 @@ code {
 .casilla { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0; font-weight: 600; cursor: pointer; }
 .casilla input { width: 1.15rem; height: 1.15rem; accent-color: var(--naranja-tinta); }
 #mat-form .ejemplos { margin: 1rem 0 0.25rem; }
+
+/* Tabla de diferencias divididas: coeficientes de Newton resaltados */
+.tabla td.celda-b { background: var(--naranja-suave); font-weight: 700; box-shadow: inset 0 0 0 2px var(--naranja); }
+#pi-grafica { margin-top: 1rem; }
