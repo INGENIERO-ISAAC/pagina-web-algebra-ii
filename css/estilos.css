@@ -535,7 +535,14 @@ code {
 .matriz-entrada { display: inline-grid; gap: 0.35rem; padding: 0.4rem 0.6rem; border-left: 3px solid var(--grafito); border-right: 3px solid var(--grafito); border-radius: 8px; }
 .matriz-entrada input { width: 4.2rem; text-align: center; font: var(--t-m) var(--f-texto); padding: 0.4rem; border: 2px solid var(--borde); border-radius: 4px; background: var(--papel); }
 .matriz-entrada input:focus { border-color: var(--grafito); outline: none; }
-.matriz-entrada .separador { border-left: 2px dashed var(--grafito-suave); }
+.matriz-entrada .separador { border-left: 2px dashed var(--grafito-suave); height: 100%; }
+.matriz-caja { overflow-x: auto; padding: 0.25rem 0 0.5rem; margin: 0.75rem 0; }
+.matriz-opciones { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1.25rem; margin: 1rem 0 0.25rem; }
+.matriz-opciones .campo { min-width: 10rem; }
+.ejemplos { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; font-size: var(--t-s); }
+@media (max-width: 480px) {
+  .matriz-entrada input { width: 3.3rem; padding: 0.35rem 0.2rem; }
+}
 
 /* ---------- Mini-quiz ---------- */
 .quiz { background: var(--tarjeta); border: 2px solid var(--grafito); border-radius: var(--radio); padding: 1.5rem; margin: 2rem 0; }
@@ -562,3 +569,7 @@ code {
 /* Navegación entre temas */
 .nav-temas { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 2px solid var(--grafito); padding-top: 1.5rem; margin-top: 3rem; }
 .nav-temas a { font: 700 var(--t-m) var(--f-titulo); }
+
+/* Paso de la calculadora de sistemas: operaciones + matriz (se acomodan en el celular) */
+.paso-fila { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 1.25rem; }
+.paso-fila .katex-display { margin: 0.4rem 0; max-width: 100%; padding: 0 0.25rem; }

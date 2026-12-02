@@ -133,3 +133,80 @@ window.PREGUNTAS.tema2 = [
     exp: "$E_a = \\left|\\dfrac{x_{n+1} - x_n}{x_{n+1}}\\right| \\cdot 100 = \\left|\\dfrac{2{,}0946 - 2{,}1}{2{,}0946}\\right| \\cdot 100 \\approx 0{,}26\\%$."
   }
 ];
+
+/* ---------------- Tema 3: Sistemas de ecuaciones ---------------- */
+window.PREGUNTAS.tema3 = [
+  {
+    p: "¿Cuál es la matriz aumentada del sistema $\\begin{cases} 2x - y = 5 \\\\ x + 3y = 4 \\end{cases}$?",
+    ops: [
+      "$\\left(\\begin{array}{cc|c} 2 & -1 & 5 \\\\ 1 & 3 & 4 \\end{array}\\right)$",
+      "$\\left(\\begin{array}{cc|c} 2 & 1 & 5 \\\\ -1 & 3 & 4 \\end{array}\\right)$",
+      "$\\left(\\begin{array}{cc|c} 2 & -1 & 4 \\\\ 1 & 3 & 5 \\end{array}\\right)$",
+      "$\\left(\\begin{array}{cc|c} 5 & 2 & -1 \\\\ 4 & 1 & 3 \\end{array}\\right)$"
+    ],
+    ok: 0,
+    exp: "Cada fila es una ecuación: primero los coeficientes de $x$ y de $y$ (con su signo) y, después de la línea, el término independiente."
+  },
+  {
+    p: "Al reducir un sistema aparece la fila $\\left(\\begin{array}{ccc|c} 0 & 0 & 0 & 4 \\end{array}\\right)$. ¿Qué significa?",
+    ops: [
+      "El sistema no tiene solución",
+      "El sistema tiene infinitas soluciones",
+      "La última variable vale 4",
+      "Hay que cambiar de método"
+    ],
+    ok: 0,
+    exp: "Esa fila dice $0x + 0y + 0z = 4$, es decir $0 = 4$, lo cual es imposible. El sistema es incompatible."
+  },
+  {
+    p: "Para hacer un cero debajo del pivote en $F_1 = (1,\\ 2,\\ -1 \\mid -1)$ y $F_2 = (2,\\ 6,\\ 1 \\mid 7)$, ¿qué operación usas?",
+    ops: ["$F_2 \\leftarrow F_2 - 2F_1$", "$F_2 \\leftarrow F_2 + 2F_1$", "$F_1 \\leftarrow F_1 - 2F_2$", "$F_2 \\leftarrow 2F_2 - F_1$"],
+    ok: 0,
+    exp: "El multiplicador es $\\dfrac{2}{1} = 2$: al restar $2F_1$ a $F_2$, el primer número queda $2 - 2 \\cdot 1 = 0$. Resultado: $(0,\\ 2,\\ 3 \\mid 9)$."
+  },
+  {
+    p: "¿Cuál es la diferencia principal entre Gauss y Gauss-Jordan?",
+    ops: [
+      "Gauss deja una matriz escalonada y usa sustitución hacia atrás; Gauss-Jordan llega a la forma reducida y la solución se lee directamente",
+      "Gauss solo sirve para sistemas 2×2",
+      "Gauss-Jordan usa determinantes",
+      "No hay diferencia"
+    ],
+    ok: 0,
+    exp: "Gauss hace ceros solo debajo de los pivotes. Gauss-Jordan además hace los pivotes iguales a 1 y pone ceros arriba, así que al final cada fila dice directamente $x = \\ldots$"
+  },
+  {
+    p: "En la regla de Cramer, ¿cómo se calcula $x$?",
+    ops: [
+      "$x = \\dfrac{\\Delta_x}{\\Delta}$",
+      "$x = \\dfrac{\\Delta}{\\Delta_x}$",
+      "$x = \\Delta_x - \\Delta$",
+      "$x = \\Delta \\cdot \\Delta_x$"
+    ],
+    ok: 0,
+    exp: "$\\Delta_x$ es el determinante con la columna de $x$ cambiada por los resultados, y se divide entre el determinante del sistema $\\Delta$."
+  },
+  {
+    p: "¿Cuándo <strong>no</strong> se puede usar la regla de Cramer?",
+    ops: ["Cuando $\\Delta = 0$", "Cuando $\\Delta < 0$", "Cuando los resultados son negativos", "Cuando el sistema es 3×3"],
+    ok: 0,
+    exp: "Si $\\Delta = 0$ habría que dividir entre cero. En ese caso el sistema no tiene solución única."
+  },
+  {
+    p: "Calcula $\\begin{vmatrix} 3 & 2 \\\\ 1 & 4 \\end{vmatrix}$.",
+    ops: ["$10$", "$14$", "$2$", "$-10$"],
+    ok: 0,
+    exp: "Diagonal principal menos diagonal secundaria: $3 \\cdot 4 - 2 \\cdot 1 = 12 - 2 = 10$."
+  },
+  {
+    p: "¿Qué condición conviene que cumpla un sistema antes de usar el método de Jacobi?",
+    ops: [
+      "Que sea diagonalmente dominante: en cada fila, el número de la diagonal es el más grande (en valor absoluto)",
+      "Que todos los coeficientes sean positivos",
+      "Que su determinante sea 1",
+      "Que tenga más ecuaciones que incógnitas"
+    ],
+    ok: 0,
+    exp: "Si en cada ecuación el coeficiente de la diagonal es mayor que la suma de los demás (en valor absoluto), Jacobi converge. Por eso en clase primero reordenamos las ecuaciones."
+  }
+];

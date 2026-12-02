@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tema 3: Sistemas de ecuaciones | Álgebra II</title>
+  <meta name="description" content="Sistemas de ecuaciones lineales: reducción, Gauss, Gauss-Jordan, Cramer y Jacobi, con ejercicios resueltos paso a paso, calculadora con fracciones y quiz.">
+  <link rel="icon" type="image/png" href="../img/logo-unifranz.png">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script defer src="../vendor/katex/katex.min.js"></script>
+  <script defer src="../vendor/katex/auto-render.min.js"></script>
+  <script defer src="../js/comun.js"></script>
+  <script defer src="../js/fraccion.js"></script>
+  <script defer src="../js/matriz-entrada.js"></script>
+  <script defer src="../js/preguntas.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/calc-sistemas.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <a class="cabecera__marca" href="../index.html" aria-label="Inicio: Álgebra II, Unifranz">
+        <img src="../img/logo-unifranz.png" alt="Unifranz" width="118" height="51">
+        <span class="cabecera__materia">Álgebra II</span>
+      </a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="tema-1-errores.html">1 Errores</a>
+        <a href="tema-2-no-lineales.html">2 No lineales</a>
+        <a href="tema-3-sistemas.html" aria-current="page">3 Sistemas</a>
+        <a href="tema-4-matrices.html">4 Matrices</a>
+        <a href="tema-5-interpolacion.html">5 Interpolación</a>
+        <a href="tema-6-programacion-lineal.html">6 Prog. lineal</a>
+        <a href="../quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hoja tema-cabecera">
+    <p class="nota-mano">Tema 3</p>
+    <h1>Sistemas de ecuaciones</h1>
+    <p>En Álgebra I resolviste sistemas de 2 ecuaciones por sustitución o igualación. Aquí aprenderás métodos ordenados que funcionan igual con 2, 3 o 4 ecuaciones, y que una computadora puede seguir paso a paso.</p>
+  </div>
+
+  <div class="tema-layout">
+    <nav class="indice" aria-label="Secciones del tema">
+      <details open>
+        <summary>En este tema</summary>
+        <ol data-indice></ol>
+      </details>
+    </nav>
+
+    <main class="contenido" id="contenido">
+
+      <!-- ================= 3.1 Ecuaciones lineales ================= -->
+      <section id="lineales">
+        <h2 data-corto="3.1 Ecuaciones lineales">3.1 Ecuaciones lineales</h2>
+        <p>Una ecuación es <strong>lineal</strong> cuando sus variables están elevadas a la 1 y no se multiplican entre sí: $2x + 6y + z = 7$ es lineal; $x^2 + y = 3$ o $xy = 4$ no lo son.</p>
+        <p>Un <strong>sistema de ecuaciones lineales</strong> es un grupo de ecuaciones que deben cumplirse al mismo tiempo. Resolverlo es encontrar los valores que hacen verdaderas <em>todas</em> las ecuaciones.</p>
+
+        <h3 id="tipos">¿Cuántas soluciones puede tener?</h3>
+        <p>Con dos incógnitas, cada ecuación es una recta en el plano:</p>
+        <div class="tabla-envoltura">
+          <table class="tabla tabla--texto">
+            <thead><tr><th>Tipo</th><th>Qué pasa con las rectas</th><th>Soluciones</th></tr></thead>
+            <tbody>
+              <tr><td>Compatible determinado</td><td>Se cortan en un punto</td><td>Una sola</td></tr>
+              <tr><td>Compatible indeterminado</td><td>Son la misma recta</td><td>Infinitas</td></tr>
+              <tr><td>Incompatible</td><td>Son paralelas</td><td>Ninguna</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="aumentada">La matriz aumentada</h3>
+        <p>Para no escribir las letras una y otra vez, guardamos solo los números en una tabla llamada <strong>matriz aumentada</strong>: a la izquierda los coeficientes y, tras la línea vertical, los resultados.</p>
+        $$\begin{cases} 2x + 6y + z = 7 \\ x + 2y - z = -1 \\ 5x + 7y - 4z = 9 \end{cases} \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 2 & 6 & 1 & 7 \\ 1 & 2 & -1 & -1 \\ 5 & 7 & -4 & 9 \end{array}\right)$$
+
+        <h3 id="operaciones">Operaciones elementales de fila</h3>
+        <p>Son los únicos "movimientos" permitidos. No cambian la solución del sistema:</p>
+        <ol class="receta">
+          <li><strong>Intercambiar</strong> dos filas: $F_1 \leftrightarrow F_2$.</li>
+          <li><strong>Multiplicar</strong> una fila por un número distinto de cero: $F_2 \leftarrow \frac{1}{2} F_2$.</li>
+          <li><strong>Sumar a una fila un múltiplo de otra</strong>: $F_3 \leftarrow F_3 - 5F_1$.</li>
+        </ol>
+
+        <h3 id="escalonada">Forma escalonada y escalonada reducida</h3>
+        <p>El objetivo de los métodos es llevar la matriz a una de estas dos formas. El <strong>pivote</strong> es el primer número distinto de cero de cada fila.</p>
+        <div class="tabla-envoltura">
+          <table class="tabla tabla--texto">
+            <thead><tr><th>Escalonada (Gauss)</th><th>Escalonada reducida (Gauss-Jordan)</th></tr></thead>
+            <tbody>
+              <tr><td>Las filas de ceros van abajo.</td><td>Las filas de ceros van abajo.</td></tr>
+              <tr><td>Cada pivote está más a la derecha que el de arriba (forma de escalera).</td><td>Cada pivote está más a la derecha que el de arriba.</td></tr>
+              <tr><td>Debajo de cada pivote hay ceros.</td><td>Cada pivote vale 1 y tiene ceros <strong>arriba y abajo</strong>.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        $$\underbrace{\left(\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 2 & 3 & 9 \\ 0 & 0 & 11 & 55 \end{array}\right)}_{\text{escalonada}} \qquad \underbrace{\left(\begin{array}{ccc|c} 1 & 0 & 0 & 10 \\ 0 & 1 & 0 & -3 \\ 0 & 0 & 1 & 5 \end{array}\right)}_{\text{escalonada reducida}}$$
+        <p>En la forma reducida la solución se lee directamente: $x = 10$, $y = -3$, $z = 5$. Una fila del tipo $(0 \ \ 0 \ \ 0 \mid b)$ con $b \neq 0$ significa que el sistema <strong>no tiene solución</strong>. Una fila completa de ceros significa que hay <strong>infinitas</strong> (si sobran incógnitas).</p>
+
+        <article class="ejercicio" aria-labelledby="ej1-t">
+          <h3 class="ejercicio__titulo" id="ej1-t">Ejercicio 1: llevar a la forma escalonada reducida</h3>
+          <p>Reduce la matriz $\left(\begin{array}{ccc|c} 1 & 2 & -1 & 0 \\ 2 & 4 & -2 & 1 \\ -1 & -2 & 1 & -1 \end{array}\right)$ e interpreta el resultado.</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Ceros debajo del pivote $a_{11} = 1$</span>
+              $$\begin{array}{l} F_2 \leftarrow F_2 - 2F_1 \\ F_3 \leftarrow F_3 + F_1 \end{array} \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 1 & 2 & -1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & -1 \end{array}\right)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Usar el 1 de la fila 2 como pivote</span>
+              $$F_3 \leftarrow F_3 + F_2 \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 1 & 2 & -1 & 0 \\ 0 & 0 & 0 & 1 \\ 0 & 0 & 0 & 0 \end{array}\right)$$
+            </div>
+            <p class="respuesta">Forma escalonada reducida obtenida</p>
+            <p>Si es la matriz aumentada de un sistema, la fila 2 dice $0x + 0y + 0z = 1$, o sea $0 = 1$: el sistema <strong>no tiene solución</strong>.</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 3.2 Reducción ================= -->
+      <section id="reduccion">
+        <h2 data-corto="3.2 Reducción">3.2 Método de reducción de ecuaciones</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Es el método de "suma y resta" que ya conoces: multiplicas las ecuaciones por números convenientes y las sumas para que una variable <strong>desaparezca</strong>. Con matrices hacemos exactamente lo mismo, pero ordenado.</p>
+        </div>
+
+        <article class="ejercicio" aria-labelledby="ej2-t">
+          <h3 class="ejercicio__titulo" id="ej2-t">Ejercicio 2: repaso con 2 ecuaciones</h3>
+          <p>Resuelve $\begin{cases} 2x + 3y = 12 \\ x - y = 1 \end{cases}$ por reducción.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Multiplicar la segunda ecuación por 3 para igualar los coeficientes de $y$</span>
+              $$3x - 3y = 3$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Sumar con la primera: $y$ desaparece</span>
+              $$(2x + 3y) + (3x - 3y) = 12 + 3 \ \Rightarrow\ 5x = 15 \ \Rightarrow\ x = 3$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Reemplazar</span>
+              $$3 - y = 1 \ \Rightarrow\ y = 2$$
+            </div>
+            <p class="respuesta">$x = 3,\ y = 2$</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej3-t">
+          <h3 class="ejercicio__titulo" id="ej3-t">Ejercicio 3: un sistema de 4 ecuaciones</h3>
+          <p>Resuelve $\begin{cases} a - b = -6 \\ b + c = 3 \\ c + 2d = 4 \\ 2a - 3d = 5 \end{cases}$ reduciendo la matriz aumentada.</p>
+          <p class="ejercicio__fuente">Trabajo grupal de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Matriz aumentada</span>
+              $$\left(\begin{array}{cccc|c} 1 & -1 & 0 & 0 & -6 \\ 0 & 1 & 1 & 0 & 3 \\ 0 & 0 & 1 & 2 & 4 \\ 2 & 0 & 0 & -3 & 5 \end{array}\right)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Eliminar la $a$ de la fila 4</span>
+              $$F_4 \leftarrow F_4 - 2F_1: \quad (0 \ \ 2 \ \ 0 \ \ {-3} \mid 17)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Eliminar la $b$ de la fila 4</span>
+              $$F_4 \leftarrow F_4 - 2F_2: \quad (0 \ \ 0 \ \ {-2} \ \ {-3} \mid 11)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Eliminar la $c$ de la fila 4</span>
+              $$F_4 \leftarrow F_4 + 2F_3: \quad (0 \ \ 0 \ \ 0 \ \ 1 \mid 19)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 5. Sustitución hacia atrás</span>
+              $$\begin{array}{l} d = 19 \\ c + 2(19) = 4 \ \Rightarrow\ c = -34 \\ b + (-34) = 3 \ \Rightarrow\ b = 37 \\ a - 37 = -6 \ \Rightarrow\ a = 31 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 6. Verificación</span>
+              $$2(31) - 3(19) = 62 - 57 = 5 \ \checkmark$$
+            </div>
+            <p class="respuesta">$a = 31,\ b = 37,\ c = -34,\ d = 19$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno el paso 2 dice "F4 = F4 + 2F1", pero la cuenta que se hizo es F4 − 2F1.</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 3.3 Gauss ================= -->
+      <section id="gauss">
+        <h2 data-corto="3.3 Gauss">3.3 Método de Gauss</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Es la reducción hecha con orden: columna por columna, se hacen ceros <strong>debajo</strong> de cada pivote hasta que la matriz queda en forma de escalera. La última ecuación queda con una sola incógnita y, desde ahí, se resuelve hacia arriba.</p>
+        </div>
+        <ol class="receta">
+          <li>Escribe la matriz aumentada.</li>
+          <li>Si hace falta, intercambia filas para que el primer pivote no sea 0 (mejor si es 1).</li>
+          <li>Haz ceros debajo del pivote con $F_i \leftarrow F_i - m\,F_1$, donde $m = \frac{\text{número a eliminar}}{\text{pivote}}$.</li>
+          <li>Repite con la siguiente columna, sin volver a tocar las filas de arriba.</li>
+          <li>Resuelve por <strong>sustitución hacia atrás</strong> y verifica.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej4-t">
+          <h3 class="ejercicio__titulo" id="ej4-t">Ejercicio 4: sistema 3×3 por Gauss</h3>
+          <p>Resuelve $\begin{cases} 2x + 6y + z = 7 \\ x + 2y - z = -1 \\ 5x + 7y - 4z = 9 \end{cases}$</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Intercambiar filas para tener un 1 como pivote</span>
+              $$F_1 \leftrightarrow F_2 \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 2 & 6 & 1 & 7 \\ 5 & 7 & -4 & 9 \end{array}\right)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Ceros debajo del primer pivote</span>
+              $$\begin{array}{l} F_2 \leftarrow F_2 - 2F_1 \\ F_3 \leftarrow F_3 - 5F_1 \end{array} \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 2 & 3 & 9 \\ 0 & -3 & 1 & 14 \end{array}\right)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Cero debajo del segundo pivote (truco de clase para evitar fracciones)</span>
+              $$F_3 \leftarrow 2F_3 + 3F_2 \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 2 & 3 & 9 \\ 0 & 0 & 11 & 55 \end{array}\right)$$
+              <p>Multiplicar la fila 3 por 2 está permitido (operación 2) y evita trabajar con $\frac{3}{2}$.</p>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Sustitución hacia atrás</span>
+              $$\begin{array}{l} 11z = 55 \ \Rightarrow\ z = 5 \\[4pt] 2y + 3(5) = 9 \ \Rightarrow\ 2y = -6 \ \Rightarrow\ y = -3 \\[4pt] x + 2(-3) - 5 = -1 \ \Rightarrow\ x = 10 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 5. Verificación en la primera ecuación</span>
+              $$2(10) + 6(-3) + 5 = 20 - 18 + 5 = 7 \ \checkmark$$
+            </div>
+            <p class="respuesta">$x = 10,\ y = -3,\ z = 5$</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 3.4 Gauss-Jordan ================= -->
+      <section id="gauss-jordan">
+        <h2 data-corto="3.4 Gauss-Jordan">3.4 Método de Gauss-Jordan</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Va un paso más allá que Gauss: convierte cada pivote en 1 y hace ceros <strong>arriba y abajo</strong>. Al final la parte izquierda queda como la matriz identidad y la solución se lee directamente, sin sustitución hacia atrás.</p>
+        </div>
+        $$\left(\begin{array}{ccc|c} \ast & \ast & \ast & \ast \\ \ast & \ast & \ast & \ast \\ \ast & \ast & \ast & \ast \end{array}\right) \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 1 & 0 & 0 & x \\ 0 & 1 & 0 & y \\ 0 & 0 & 1 & z \end{array}\right)$$
+        <ol class="receta">
+          <li>Convierte el pivote de la columna en 1 (dividiendo su fila).</li>
+          <li>Haz ceros en <strong>toda</strong> la columna del pivote: arriba y abajo.</li>
+          <li>Pasa a la siguiente columna y repite.</li>
+          <li>Lee la solución en la última columna.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej5-t">
+          <h3 class="ejercicio__titulo" id="ej5-t">Ejercicio 5: el mismo sistema, ahora por Gauss-Jordan</h3>
+          <p>Resuelve otra vez $\begin{cases} 2x + 6y + z = 7 \\ x + 2y - z = -1 \\ 5x + 7y - 4z = 9 \end{cases}$, ahora con Gauss-Jordan.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Columna 1 (ya intercambiamos $F_1 \leftrightarrow F_2$ como en Gauss)</span>
+              $$\begin{array}{l} F_2 \leftarrow F_2 - 2F_1 \\ F_3 \leftarrow F_3 - 5F_1 \end{array} \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 1 & 2 & -1 & -1 \\ 0 & 2 & 3 & 9 \\ 0 & -3 & 1 & 14 \end{array}\right)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Columna 2: pivote 1 y ceros arriba y abajo</span>
+              $$\begin{array}{l} F_2 \leftarrow \frac{1}{2}F_2 \\ F_1 \leftarrow F_1 - 2F_2 \\ F_3 \leftarrow F_3 + 3F_2 \end{array} \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 1 & 0 & -4 & -10 \\ 0 & 1 & \frac{3}{2} & \frac{9}{2} \\ 0 & 0 & \frac{11}{2} & \frac{55}{2} \end{array}\right)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Columna 3: pivote 1 y ceros arriba</span>
+              $$\begin{array}{l} F_3 \leftarrow \frac{2}{11}F_3 \\ F_1 \leftarrow F_1 + 4F_3 \\ F_2 \leftarrow F_2 - \frac{3}{2}F_3 \end{array} \quad\Longrightarrow\quad \left(\begin{array}{ccc|c} 1 & 0 & 0 & 10 \\ 0 & 1 & 0 & -3 \\ 0 & 0 & 1 & 5 \end{array}\right)$$
+            </div>
+            <p class="respuesta">$x = 10,\ y = -3,\ z = 5$ (se lee en la última columna)</p>
+          </details>
+        </article>
+
+        <aside class="ojo" aria-label="Errores comunes en Gauss y Gauss-Jordan">
+          <p class="ojo__titulo">¡Ojo!</p>
+          <ul>
+            <li>La operación se aplica a <strong>toda la fila</strong>, incluido el número después de la línea vertical.</li>
+            <li>Cuidado con los signos: $F_3 - 5F_1$ con $F_1 = (1,\ 2,\ -1 \mid -1)$ da $-4 - 5(-1) = 1$, no $-9$.</li>
+            <li>Un pivote nunca puede ser 0: si lo es, intercambia con una fila de abajo.</li>
+            <li>Verifica siempre reemplazando en las ecuaciones <strong>originales</strong>.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= Cramer ================= -->
+      <section id="cramer">
+        <h2 data-corto="Cramer">Regla de Cramer (vista en clase)</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Resuelve el sistema con <strong>determinantes</strong>, sin hacer operaciones de fila. Es muy práctica para sistemas de 2×2 y 3×3.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Regla de Cramer</p>
+          $$x = \frac{\Delta_x}{\Delta}, \qquad y = \frac{\Delta_y}{\Delta}, \qquad z = \frac{\Delta_z}{\Delta} \qquad (\Delta \neq 0)$$
+        </div>
+        <p>$\Delta$ es el determinante de los coeficientes. $\Delta_x$ es el mismo determinante, pero con la columna de $x$ cambiada por la columna de resultados (igual para $\Delta_y$ y $\Delta_z$).</p>
+        <h3 id="sarrus">Determinantes 3×3: regla de Sarrus</h3>
+        <p>Se suman los productos de las tres diagonales que bajan hacia la derecha y se restan los de las tres que bajan hacia la izquierda. Ayuda copiar las dos primeras filas debajo de la matriz:</p>
+        $$\begin{vmatrix} a & b & c \\ d & e & f \\ g & h & i \end{vmatrix} = (aei + bfg + cdh) - (ceg + afh + bdi)$$
+
+        <article class="ejercicio" aria-labelledby="ej6-t">
+          <h3 class="ejercicio__titulo" id="ej6-t">Ejercicio 6: sistema 3×3 por Cramer</h3>
+          <p>Resuelve $\begin{cases} 2x + y - 2z = 1 \\ 3x - 2y + z = 0 \\ x + 3y - z = 2 \end{cases}$</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Determinante del sistema</span>
+              $$\Delta = \begin{vmatrix} 2 & 1 & -2 \\ 3 & -2 & 1 \\ 1 & 3 & -1 \end{vmatrix} = (4 + 1 - 18) - (4 + 6 - 3) = -13 - 7 = -20$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Cambiar la columna de $x$ por los resultados</span>
+              $$\Delta_x = \begin{vmatrix} 1 & 1 & -2 \\ 0 & -2 & 1 \\ 2 & 3 & -1 \end{vmatrix} = (2 + 2 + 0) - (8 + 3 + 0) = 4 - 11 = -7$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Lo mismo con $y$ y con $z$</span>
+              $$\Delta_y = \begin{vmatrix} 2 & 1 & -2 \\ 3 & 0 & 1 \\ 1 & 2 & -1 \end{vmatrix} = -11 - 1 = -12 \qquad \Delta_z = \begin{vmatrix} 2 & 1 & 1 \\ 3 & -2 & 0 \\ 1 & 3 & 2 \end{vmatrix} = 1 - 4 = -3$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Dividir</span>
+              $$x = \frac{-7}{-20} = \frac{7}{20}, \qquad y = \frac{-12}{-20} = \frac{3}{5}, \qquad z = \frac{-3}{-20} = \frac{3}{20}$$
+            </div>
+            <p class="respuesta">$x = \frac{7}{20} = 0{,}35,\ \ y = \frac{3}{5} = 0{,}6,\ \ z = \frac{3}{20} = 0{,}15$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno Δx quedó como 11: ese es solo el paréntesis que se resta. El determinante completo es 4 − 11 = −7.</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= Jacobi ================= -->
+      <section id="jacobi">
+        <h2 data-corto="Jacobi">Método de Jacobi (visto en clase)</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Es un método <strong>iterativo</strong>, como Newton en el Tema 2: empieza con valores aproximados (ceros) y los mejora en cada vuelta. Se usa con sistemas grandes, donde Gauss haría demasiadas cuentas.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Despeje de cada variable (sistema 3×3)</p>
+          $$x = \frac{b_1 - a_{12}\,y - a_{13}\,z}{a_{11}}, \quad y = \frac{b_2 - a_{21}\,x - a_{23}\,z}{a_{22}}, \quad z = \frac{b_3 - a_{31}\,x - a_{32}\,y}{a_{33}}$$
+          <p class="formula__nombre">Error relativo de cada variable (como en clase)</p>
+          $$E_r = \left| 1 - \frac{x_{\text{nuevo}}}{x_{\text{anterior}}} \right| \le E_{adm}$$
+        </div>
+        <ol class="receta">
+          <li><strong>Ordena</strong> las ecuaciones para que en cada fila el número más grande (en valor absoluto) quede en la diagonal (<em>diagonal dominante</em>).</li>
+          <li>Despeja cada variable de su ecuación.</li>
+          <li>Empieza con $x = y = z = 0$ y calcula los nuevos valores.</li>
+          <li>En cada iteración usa <strong>solo</strong> los valores de la iteración anterior.</li>
+          <li>Para cuando el error de <strong>todas</strong> las variables sea menor o igual al error admisible. Luego verifica.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej7-t">
+          <h3 class="ejercicio__titulo" id="ej7-t">Ejercicio 7: Jacobi con $E_{adm} = 0{,}01$</h3>
+          <p>Resuelve $\begin{cases} 12x + y + 2z = 15 \\ 2x + 9y + z = -7 \\ x + y + 10z = 8 \end{cases}$ con valores iniciales cero.</p>
+          <p class="ejercicio__fuente">Ejercicio 5 de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. ¿Es diagonal dominante?</span>
+              <p>Fila 1: $|12| > 1 + 2$. Fila 2: $|9| > 2 + 1$. Fila 3: $|10| > 1 + 1$. ✓ No hace falta reordenar.</p>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Despejes</span>
+              $$x = \frac{15 - y - 2z}{12}, \qquad y = \frac{-7 - 2x - z}{9}, \qquad z = \frac{8 - x - y}{10}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Primera vuelta con $x = y = z = 0$</span>
+              $$x = \frac{15}{12} = 1{,}25, \qquad y = \frac{-7}{9} = -0{,}7778, \qquad z = \frac{8}{10} = 0{,}8$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Iterar hasta que todos los $E_r \le 0{,}01$</span>
+              <div class="tabla-envoltura">
+                <table class="tabla">
+                  <thead><tr><th>Iteración</th><th>$x$</th><th>$y$</th><th>$z$</th><th>$E_r(x)$</th><th>$E_r(y)$</th><th>$E_r(z)$</th></tr></thead>
+                  <tbody>
+                    <tr><td>1</td><td>1,2500</td><td>−0,7778</td><td>0,8000</td><td>—</td><td>—</td><td>—</td></tr>
+                    <tr><td>2</td><td>1,1815</td><td>−1,1444</td><td>0,7528</td><td>0,0548</td><td>0,4714</td><td>0,0590</td></tr>
+                    <tr><td>3</td><td>1,2199</td><td>−1,1240</td><td>0,7963</td><td>0,0325</td><td>0,0179</td><td>0,0578</td></tr>
+                    <tr><td>4</td><td>1,2109</td><td>−1,1373</td><td>0,7904</td><td>0,0073</td><td>0,0119</td><td>0,0074</td></tr>
+                    <tr class="destacada"><td>5</td><td>1,2130</td><td>−1,1347</td><td>0,7926</td><td>0,0017</td><td>0,0023</td><td>0,0028</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>En la iteración 4, $E_r(y) = 0{,}0119$ todavía es mayor que $0{,}01$, así que hay que hacer una vuelta más.</p>
+            </div>
+            <div class="paso"><span class="paso__n">Paso 5. Verificación</span>
+              $$\begin{array}{l} 12(1{,}2130) + (-1{,}1347) + 2(0{,}7926) = 15{,}0065 \approx 15 \ \checkmark \\[4pt] 2(1{,}2130) + 9(-1{,}1347) + 0{,}7926 = -6{,}9937 \approx -7 \ \checkmark \\[4pt] 1{,}2130 + (-1{,}1347) + 10(0{,}7926) = 8{,}0043 \approx 8 \ \checkmark \end{array}$$
+              <p>No da exacto porque aceptamos un error de $0{,}01$: es normal.</p>
+            </div>
+            <p class="respuesta">$x \approx 1{,}2130,\ \ y \approx -1{,}1347,\ \ z \approx 0{,}7926$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno, la 2.ª iteración usa x = 1,1825 en vez de 1,1815. Por eso algunos decimales cambian un poco.</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej8-t">
+          <h3 class="ejercicio__titulo" id="ej8-t">Ejercicio 8: primero hay que ordenar</h3>
+          <p>Antes de aplicar Jacobi a $\begin{cases} x + y + 10z = 8 \\ 12x + y + 2z = 15 \\ 2x + 9y + z = -7 \end{cases}$, ¿qué hay que hacer?</p>
+          <details>
+            <summary>Ver solución</summary>
+            <p>En la primera ecuación el coeficiente más grande es el de $z$ (10), en la segunda el de $x$ (12) y en la tercera el de $y$ (9). Reordenamos para que queden en la diagonal: segunda, tercera y primera ecuación.</p>
+            $$\begin{cases} 12x + y + 2z = 15 \\ 2x + 9y + z = -7 \\ x + y + 10z = 8 \end{cases}$$
+            <p class="respuesta">Es el sistema del Ejercicio 7: ahora Jacobi sí converge</p>
+          </details>
+        </article>
+
+        <aside class="ojo" aria-label="Errores comunes en Jacobi">
+          <p class="ojo__titulo">¡Ojo!</p>
+          <ul>
+            <li>En Jacobi, todos los valores nuevos se calculan con los valores <strong>anteriores</strong>. No mezcles un $x$ nuevo al calcular $y$ (eso es otro método, el de Gauss-Seidel).</li>
+            <li>Si no ordenas el sistema para que sea diagonal dominante, los valores pueden crecer sin control.</li>
+            <li>Se detiene cuando <strong>todas</strong> las variables cumplen el error, no solo una.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= Comparación ================= -->
+      <section id="comparacion">
+        <h2 data-corto="Comparación">¿Qué método uso?</h2>
+        <div class="tabla-envoltura">
+          <table class="tabla tabla--texto">
+            <thead><tr><th>Método</th><th>Tipo</th><th>Lo mejor</th><th>Cuidado con</th></tr></thead>
+            <tbody>
+              <tr><td>Reducción</td><td>Exacto</td><td>Sistemas pequeños a mano</td><td>Se desordena con muchas ecuaciones</td></tr>
+              <tr><td>Gauss</td><td>Exacto</td><td>Ordenado, pocas cuentas</td><td>Necesita sustitución hacia atrás</td></tr>
+              <tr><td>Gauss-Jordan</td><td>Exacto</td><td>La solución se lee directamente; sirve para la inversa (Tema 4)</td><td>Más cuentas que Gauss</td></tr>
+              <tr><td>Cramer</td><td>Exacto</td><td>Rápido en 2×2 y 3×3</td><td>No sirve si $\Delta = 0$; muy largo en 4×4</td></tr>
+              <tr><td>Jacobi</td><td>Iterativo (aproximado)</td><td>Sistemas grandes</td><td>Necesita diagonal dominante</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================= Calculadora ================= -->
+      <section id="calculadora">
+        <h2 data-corto="Calculadora">Calculadora de sistemas</h2>
+        <p>Escribe los coeficientes de tu sistema (puedes usar fracciones como <code>3/4</code> o decimales como <code>0,5</code>) y elige el método. Gauss, Gauss-Jordan y Cramer trabajan con fracciones exactas, como en la pizarra.</p>
+
+        <div class="calc">
+          <div class="pestanas" role="tablist" aria-label="Método">
+            <button type="button" role="tab" id="tab-gauss" aria-controls="panel-gauss" aria-selected="true">Gauss</button>
+            <button type="button" role="tab" id="tab-jordan" aria-controls="panel-jordan" aria-selected="false">Gauss-Jordan</button>
+            <button type="button" role="tab" id="tab-cramer" aria-controls="panel-cramer" aria-selected="false">Cramer</button>
+            <button type="button" role="tab" id="tab-jacobi" aria-controls="panel-jacobi" aria-selected="false">Jacobi</button>
+          </div>
+          <div role="tabpanel" id="panel-gauss" aria-labelledby="tab-gauss"><p class="calc__ayuda">Ceros debajo de cada pivote y sustitución hacia atrás.</p></div>
+          <div role="tabpanel" id="panel-jordan" aria-labelledby="tab-jordan" hidden><p class="calc__ayuda">Pivotes iguales a 1 y ceros arriba y abajo; la solución se lee al final.</p></div>
+          <div role="tabpanel" id="panel-cramer" aria-labelledby="tab-cramer" hidden><p class="calc__ayuda">Determinantes con Sarrus (3×3) o producto cruzado (2×2).</p></div>
+          <div role="tabpanel" id="panel-jacobi" aria-labelledby="tab-jacobi" hidden>
+            <p class="calc__ayuda">Método iterativo. Si hace falta, la calculadora reordena las ecuaciones para que sean diagonal dominantes.</p>
+            <div class="calc__campos">
+              <div class="campo">
+                <label for="sj-tol">Error admisible $E_{adm}$</label>
+                <input id="sj-tol" inputmode="decimal" value="0,01" autocomplete="off">
+              </div>
+              <div class="campo">
+                <label for="sj-max">Máximo de iteraciones</label>
+                <input id="sj-max" type="number" min="1" max="500" value="50">
+              </div>
+            </div>
+          </div>
+
+          <form id="sis-form">
+            <div class="matriz-opciones">
+              <div class="campo">
+                <label for="sis-n">Tamaño del sistema</label>
+                <select id="sis-n">
+                  <option value="2">2 ecuaciones, 2 incógnitas</option>
+                  <option value="3" selected>3 ecuaciones, 3 incógnitas</option>
+                  <option value="4">4 ecuaciones, 4 incógnitas</option>
+                </select>
+              </div>
+              <div class="ejemplos">
+                <span>Cargar ejemplo:</span>
+                <button type="button" class="boton boton--claro boton--chico" data-ejemplo="gauss">Ejercicio 4</button>
+                <button type="button" class="boton boton--claro boton--chico" data-ejemplo="cramer">Ejercicio 6</button>
+                <button type="button" class="boton boton--claro boton--chico" data-ejemplo="jacobi">Ejercicio 7</button>
+                <button type="button" class="boton boton--claro boton--chico" data-ejemplo="cuatro">4×4</button>
+                <button type="button" class="boton boton--claro boton--chico" data-ejemplo="sinSolucion">Sin solución</button>
+                <button type="button" class="boton boton--claro boton--chico" data-ejemplo="infinitas">Infinitas</button>
+              </div>
+            </div>
+            <p class="calc__ayuda">Cada fila es una ecuación: los coeficientes de las incógnitas y, después de la línea punteada, el resultado.</p>
+            <div class="matriz-caja" id="sis-matriz"></div>
+            <button class="boton" type="submit">Resolver el sistema</button>
+          </form>
+          <div class="calc__resultado" id="sis-salida" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= Mini-quiz ================= -->
+      <section id="quiz">
+        <h2 data-corto="Mini-quiz">Mini-quiz: ¿cuánto aprendiste?</h2>
+        <p>Son 8 preguntas. Al elegir una respuesta verás al instante si es correcta y por qué.</p>
+        <div class="quiz" data-quiz="tema3"></div>
+      </section>
+
+      <nav class="nav-temas" aria-label="Navegación entre temas">
+        <a href="tema-2-no-lineales.html">Tema 2: Ecuaciones no lineales</a>
+        <a href="tema-4-matrices.html">Tema 4: Métodos numéricos sobre matrices</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="pie">
+    <div class="pie__fila">
+      <p>Álgebra II, Unifranz. Trabajo grupal del 2do semestre de Ingeniería de Sistemas, 2026.</p>
+      <p>Hecho con HTML, CSS y JavaScript. Fórmulas con <a href="https://katex.org" rel="noopener">KaTeX</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
