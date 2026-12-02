@@ -210,3 +210,65 @@ window.PREGUNTAS.tema3 = [
     exp: "Si en cada ecuación el coeficiente de la diagonal es mayor que la suma de los demás (en valor absoluto), Jacobi converge. Por eso en clase primero reordenamos las ecuaciones."
   }
 ];
+
+/* ---------------- Tema 4: Métodos numéricos sobre matrices ---------------- */
+window.PREGUNTAS.tema4 = [
+  {
+    p: "Si $A$ es de tamaño $2 \\times 3$ y $B$ es de $3 \\times 4$, ¿de qué tamaño es $A \\cdot B$?",
+    ops: ["$2 \\times 4$", "$3 \\times 3$", "$4 \\times 2$", "No se puede multiplicar"],
+    ok: 0,
+    exp: "Las columnas de $A$ (3) coinciden con las filas de $B$ (3), así que sí se puede. El resultado tiene las filas de $A$ y las columnas de $B$: $2 \\times 4$."
+  },
+  {
+    p: "¿Cómo se llama una matriz cuadrada que tiene unos en la diagonal principal y ceros en todo lo demás?",
+    ops: ["Matriz identidad", "Matriz nula", "Matriz triangular superior", "Matriz transpuesta"],
+    ok: 0,
+    exp: "Es la identidad $I$. Cumple $A \\cdot I = I \\cdot A = A$, como el número 1 en la multiplicación."
+  },
+  {
+    p: "Calcula $\\begin{vmatrix} 1 & -2 \\\\ 2 & 3 \\end{vmatrix}$.",
+    ops: ["$7$", "$-1$", "$-7$", "$1$"],
+    ok: 0,
+    exp: "$(1)(3) - (-2)(2) = 3 + 4 = 7$. ¡Cuidado con el signo de $-2$: menos por menos da más!"
+  },
+  {
+    p: "Si $A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}$, ¿cuál es $A^{T}$?",
+    ops: [
+      "$\\begin{pmatrix} 1 & 3 \\\\ 2 & 4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 4 & 3 \\\\ 2 & 1 \\end{pmatrix}$",
+      "$\\begin{pmatrix} -1 & -2 \\\\ -3 & -4 \\end{pmatrix}$",
+      "$\\begin{pmatrix} 4 & -2 \\\\ -3 & 1 \\end{pmatrix}$"
+    ],
+    ok: 0,
+    exp: "En la transpuesta, la primera fila $(1,\\ 2)$ pasa a ser la primera columna, y la segunda fila $(3,\\ 4)$ la segunda columna."
+  },
+  {
+    p: "Si una fila de una matriz es el doble de otra fila, ¿cuánto vale su determinante?",
+    ops: ["$0$", "$2$", "El doble del original", "No se puede saber"],
+    ok: 0,
+    exp: "Propiedad: si dos filas son proporcionales, el determinante es 0. Al restar una de la otra aparece una fila de ceros."
+  },
+  {
+    p: "En la descomposición $A = L \\cdot U$, ¿qué se guarda en la matriz $L$?",
+    ops: [
+      "Unos en la diagonal y, debajo, los multiplicadores usados para hacer ceros",
+      "La matriz escalonada que queda al final",
+      "La inversa de $A$",
+      "Los resultados del sistema"
+    ],
+    ok: 0,
+    exp: "$U$ es la matriz escalonada (triangular superior). $L$ es triangular inferior: unos en la diagonal y los multiplicadores $m$ de cada operación $F_i - m\\,F_k$."
+  },
+  {
+    p: "¿Cuándo una matriz cuadrada <strong>no</strong> tiene inversa?",
+    ops: ["Cuando su determinante es 0", "Cuando tiene números negativos", "Cuando es de 3×3", "Cuando su determinante es 1"],
+    ok: 0,
+    exp: "La inversa es $A^{-1} = \\dfrac{1}{\\det(A)}\\operatorname{adj}(A)$: si $\\det(A) = 0$ habría que dividir entre cero. Esa matriz se llama singular."
+  },
+  {
+    p: "Al escalonar una matriz $3 \\times 3$ quedan dos filas con números y una fila llena de ceros. ¿Cuál es su rango?",
+    ops: ["$2$", "$3$", "$1$", "$0$"],
+    ok: 0,
+    exp: "El rango es el número de filas que no son de ceros después de escalonar: 2."
+  }
+];

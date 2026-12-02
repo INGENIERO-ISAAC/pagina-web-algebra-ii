@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tema 4: Métodos numéricos sobre matrices | Álgebra II</title>
+  <meta name="description" content="Tipos de matrices, operaciones, determinantes (Sarrus y cofactores), rango, descomposición LU y matriz inversa, con ejercicios resueltos, calculadora y quiz.">
+  <link rel="icon" type="image/png" href="../img/logo-unifranz.png">
+  <link rel="stylesheet" href="../vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script defer src="../vendor/katex/katex.min.js"></script>
+  <script defer src="../vendor/katex/auto-render.min.js"></script>
+  <script defer src="../js/comun.js"></script>
+  <script defer src="../js/fraccion.js"></script>
+  <script defer src="../js/matriz-entrada.js"></script>
+  <script defer src="../js/preguntas.js"></script>
+  <script defer src="../js/quiz.js"></script>
+  <script defer src="../js/calc-matrices.js"></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__fila">
+      <a class="cabecera__marca" href="../index.html" aria-label="Inicio: Álgebra II, Unifranz">
+        <img src="../img/logo-unifranz.png" alt="Unifranz" width="118" height="51">
+        <span class="cabecera__materia">Álgebra II</span>
+      </a>
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-principal">Menú</button>
+      <nav class="menu" id="menu-principal" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="tema-1-errores.html">1 Errores</a>
+        <a href="tema-2-no-lineales.html">2 No lineales</a>
+        <a href="tema-3-sistemas.html">3 Sistemas</a>
+        <a href="tema-4-matrices.html" aria-current="page">4 Matrices</a>
+        <a href="tema-5-interpolacion.html">5 Interpolación</a>
+        <a href="tema-6-programacion-lineal.html">6 Prog. lineal</a>
+        <a href="../quiz.html">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hoja tema-cabecera">
+    <p class="nota-mano">Tema 4</p>
+    <h1>Métodos numéricos sobre matrices</h1>
+    <p>En el Tema 3 usaste matrices para guardar los números de un sistema. Ahora las matrices son las protagonistas: aprenderás a operarlas, a calcular su determinante, a separarlas en dos piezas (LU) y a encontrar su inversa.</p>
+  </div>
+
+  <div class="tema-layout">
+    <nav class="indice" aria-label="Secciones del tema">
+      <details open>
+        <summary>En este tema</summary>
+        <ol data-indice></ol>
+      </details>
+    </nav>
+
+    <main class="contenido" id="contenido">
+
+      <!-- ================= 4.1 Tipos ================= -->
+      <section id="tipos">
+        <h2 data-corto="4.1 Tipos de matrices">4.1 Tipos de matrices</h2>
+        <p>Una <strong>matriz de orden $m \times n$</strong> es una tabla de números con $m$ filas y $n$ columnas. Al número que está en la fila $i$ y la columna $j$ se le llama $a_{ij}$.</p>
+        $$A = \begin{pmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & & \vdots \\ a_{m1} & a_{m2} & \cdots & a_{mn} \end{pmatrix} = (a_{ij})_{m \times n}$$
+        <p>Por ejemplo, en $A = \begin{pmatrix} 5 & 3 & 5 \\ 0 & 7 & 1 \\ 1 & 0 & 8 \end{pmatrix}$ el elemento $a_{23}$ (fila 2, columna 3) es $1$. Dos matrices son <strong>iguales</strong> si tienen el mismo tamaño y los mismos números en los mismos lugares.</p>
+
+        <div class="tabla-envoltura">
+          <table class="tabla tabla--texto">
+            <thead><tr><th>Tipo</th><th>Cómo es</th><th>Ejemplo</th></tr></thead>
+            <tbody>
+              <tr><td>Fila</td><td>Una sola fila</td><td>$\begin{pmatrix} 2 & -1 & 4 \end{pmatrix}$</td></tr>
+              <tr><td>Columna</td><td>Una sola columna</td><td>$\begin{pmatrix} 3 \\ 0 \end{pmatrix}$</td></tr>
+              <tr><td>Rectangular</td><td>Distinto número de filas y columnas</td><td>$\begin{pmatrix} 1 & 0 & 2 \\ 4 & 5 & 6 \end{pmatrix}$</td></tr>
+              <tr><td>Cuadrada</td><td>Igual número de filas y columnas; tiene diagonal principal</td><td>$\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$</td></tr>
+              <tr><td>Nula</td><td>Todos sus elementos son 0</td><td>$\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$</td></tr>
+              <tr><td>Diagonal</td><td>Cuadrada con ceros fuera de la diagonal</td><td>$\begin{pmatrix} 1 & 0 \\ 0 & 4 \end{pmatrix}$</td></tr>
+              <tr><td>Escalar</td><td>Diagonal con todos los números de la diagonal iguales</td><td>$\begin{pmatrix} 3 & 0 \\ 0 & 3 \end{pmatrix}$</td></tr>
+              <tr><td>Identidad $I$</td><td>Diagonal con unos</td><td>$\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$</td></tr>
+              <tr><td>Triangular superior</td><td>Ceros debajo de la diagonal</td><td>$\begin{pmatrix} 1 & 4 \\ 0 & -14 \end{pmatrix}$</td></tr>
+              <tr><td>Triangular inferior</td><td>Ceros encima de la diagonal</td><td>$\begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$</td></tr>
+              <tr><td>Simétrica</td><td>Es igual a su transpuesta: $a_{ij} = a_{ji}$</td><td>$\begin{pmatrix} 2 & 5 \\ 5 & 1 \end{pmatrix}$</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <article class="ejercicio" aria-labelledby="ej1-t">
+          <h3 class="ejercicio__titulo" id="ej1-t">Ejercicio 1: reconocer el tipo</h3>
+          <p>¿De qué tipo es cada matriz? $\ A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & -2 \end{pmatrix}, \quad B = \begin{pmatrix} 1 & 4 & -2 \\ 0 & -14 & 11 \\ 0 & 0 & 5 \end{pmatrix}$</p>
+          <details>
+            <summary>Ver solución</summary>
+            <p>$A$ es <strong>diagonal</strong>: es cuadrada y todo lo que está fuera de la diagonal es 0. No es escalar, porque la diagonal tiene números distintos (1, 4 y −2).</p>
+            <p>$B$ es <strong>triangular superior</strong>: debajo de la diagonal solo hay ceros. Es la forma que deja el método de Gauss.</p>
+            <p class="respuesta">$A$: diagonal. $B$: triangular superior</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 4.2 Operaciones ================= -->
+      <section id="operaciones">
+        <h2 data-corto="4.2 Operaciones">4.2 Operaciones con matrices</h2>
+
+        <h3 id="suma">Suma, resta y producto por un número</h3>
+        <p>Se hacen <strong>elemento por elemento</strong>. Para sumar o restar, las dos matrices deben tener el mismo tamaño.</p>
+        $$\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} + \begin{pmatrix} 0 & 1 \\ 2 & -1 \end{pmatrix} = \begin{pmatrix} 1 & 3 \\ 5 & 3 \end{pmatrix} \qquad 3\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} = \begin{pmatrix} 3 & 6 \\ 9 & 12 \end{pmatrix}$$
+
+        <h3 id="producto">Producto de matrices</h3>
+        <div class="idea">
+          <p><strong>La regla:</strong> cada número del resultado se obtiene con una <strong>fila de la primera</strong> por una <strong>columna de la segunda</strong>: se multiplican uno a uno y se suman. Por eso las columnas de $A$ tienen que ser tantas como las filas de $B$.</p>
+        </div>
+        $$\underset{m \times \color{#A85A00}{n}}{A} \cdot \underset{\color{#A85A00}{n} \times p}{B} = \underset{m \times p}{C}$$
+
+        <article class="ejercicio" aria-labelledby="ej2-t">
+          <h3 class="ejercicio__titulo" id="ej2-t">Ejercicio 2: el orden importa</h3>
+          <p>Con $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ y $B = \begin{pmatrix} 0 & 1 \\ 2 & -1 \end{pmatrix}$, calcula $A \cdot B$ y $B \cdot A$.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. $A \cdot B$: fila de $A$ por columna de $B$</span>
+              $$A \cdot B = \begin{pmatrix} (1)(0) + (2)(2) & (1)(1) + (2)(-1) \\ (3)(0) + (4)(2) & (3)(1) + (4)(-1) \end{pmatrix} = \begin{pmatrix} 4 & -1 \\ 8 & -1 \end{pmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. $B \cdot A$: ahora las filas son de $B$</span>
+              $$B \cdot A = \begin{pmatrix} (0)(1) + (1)(3) & (0)(2) + (1)(4) \\ (2)(1) + (-1)(3) & (2)(2) + (-1)(4) \end{pmatrix} = \begin{pmatrix} 3 & 4 \\ -1 & 0 \end{pmatrix}$$
+            </div>
+            <p class="respuesta">$A \cdot B \neq B \cdot A$: en matrices el orden sí importa</p>
+          </details>
+        </article>
+
+        <h3 id="transpuesta">Matriz transpuesta</h3>
+        <p>La transpuesta $A^{T}$ se obtiene cambiando filas por columnas: la fila 1 pasa a ser la columna 1, y así sucesivamente.</p>
+        $$A = \begin{pmatrix} 1 & 0 & 2 \\ 4 & 5 & 6 \end{pmatrix} \quad\Longrightarrow\quad A^{T} = \begin{pmatrix} 1 & 4 \\ 0 & 5 \\ 2 & 6 \end{pmatrix}$$
+
+        <article class="ejercicio" aria-labelledby="ej3-t">
+          <h3 class="ejercicio__titulo" id="ej3-t">Ejercicio 3: combinar operaciones</h3>
+          <p>Sean $A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & -2 \end{pmatrix}$ y $B = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$. Calcula $C = A + B + AB - 2I$ y $C^{-1}$.</p>
+          <p class="ejercicio__fuente">Práctica de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Producto $AB$ (en matrices diagonales se multiplican las diagonales)</span>
+              $$AB = \begin{pmatrix} 1 \cdot 2 & 0 & 0 \\ 0 & 4 \cdot 1 & 0 \\ 0 & 0 & (-2) \cdot 2 \end{pmatrix} = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 4 & 0 \\ 0 & 0 & -4 \end{pmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. $2I$</span>
+              $$2I = 2\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Sumar y restar elemento por elemento</span>
+              $$C = \begin{pmatrix} 1 + 2 + 2 - 2 & 0 & 0 \\ 0 & 4 + 1 + 4 - 2 & 0 \\ 0 & 0 & -2 + 2 - 4 - 2 \end{pmatrix} = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 7 & 0 \\ 0 & 0 & -6 \end{pmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. La inversa de una diagonal: se invierte cada número de la diagonal</span>
+              $$C^{-1} = \begin{pmatrix} \frac{1}{3} & 0 & 0 \\ 0 & \frac{1}{7} & 0 \\ 0 & 0 & -\frac{1}{6} \end{pmatrix}$$
+            </div>
+            <p class="respuesta">$C = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 7 & 0 \\ 0 & 0 & -6 \end{pmatrix}$, $\ C^{-1} = \begin{pmatrix} \frac{1}{3} & 0 & 0 \\ 0 & \frac{1}{7} & 0 \\ 0 & 0 & -\frac{1}{6} \end{pmatrix}$</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= Determinantes ================= -->
+      <section id="determinantes">
+        <h2 data-corto="Determinantes y rango">Determinantes y rango</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve el determinante?</strong> Es un solo número que se calcula a partir de una matriz cuadrada. Si es 0, la matriz no tiene inversa y el sistema asociado no tiene solución única. Lo usaste en Cramer (Tema 3) y lo usarás para la inversa.</p>
+        </div>
+        <div class="formula">
+          <p class="formula__nombre">Determinante 2×2</p>
+          $$\begin{vmatrix} a & b \\ c & d \end{vmatrix} = a \cdot d - b \cdot c$$
+          <p class="formula__nombre">Regla de Sarrus (solo 3×3)</p>
+          $$\begin{vmatrix} a & b & c \\ d & e & f \\ g & h & i \end{vmatrix} = (aei + bfg + cdh) - (ceg + afh + bdi)$$
+        </div>
+
+        <h3 id="cofactores">Desarrollo por cofactores</h3>
+        <p>Sirve para cualquier tamaño. Se elige una fila o columna (mejor la que tenga <strong>más ceros</strong>) y cada número se multiplica por su <strong>cofactor</strong>:</p>
+        <div class="formula">
+          <p class="formula__nombre">Cofactor del elemento $a_{ij}$</p>
+          $$C_{ij} = (-1)^{i+j} \cdot |M_{ij}|$$
+          <p>$|M_{ij}|$ es el <strong>menor</strong>: el determinante que queda al tapar la fila $i$ y la columna $j$. El signo $(-1)^{i+j}$ sigue un tablero de ajedrez:</p>
+          $$\begin{pmatrix} + & - & + & - \\ - & + & - & + \\ + & - & + & - \\ - & + & - & + \end{pmatrix}$$
+        </div>
+
+        <article class="ejercicio" aria-labelledby="ej4-t">
+          <h3 class="ejercicio__titulo" id="ej4-t">Ejercicio 4: un 3×3 por dos caminos</h3>
+          <p>Calcula el determinante de $A = \begin{pmatrix} 5 & 3 & 5 \\ 0 & 7 & 1 \\ 1 & 0 & 8 \end{pmatrix}$ por Sarrus y por cofactores.</p>
+          <p class="ejercicio__fuente">Matriz de ejemplo de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Sarrus: diagonales hacia la derecha</span>
+              $$aei + bfg + cdh = (5)(7)(8) + (3)(1)(1) + (5)(0)(0) = 280 + 3 + 0 = 283$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Sarrus: diagonales hacia la izquierda</span>
+              $$ceg + afh + bdi = (5)(7)(1) + (5)(1)(0) + (3)(0)(8) = 35 + 0 + 0 = 35$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Restar</span>
+              $$\det(A) = 283 - 35 = 248$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Comprobación por cofactores de la fila 1 (signos $+\,-\,+$)</span>
+              $$\det(A) = 5\begin{vmatrix} 7 & 1 \\ 0 & 8 \end{vmatrix} - 3\begin{vmatrix} 0 & 1 \\ 1 & 8 \end{vmatrix} + 5\begin{vmatrix} 0 & 7 \\ 1 & 0 \end{vmatrix} = 5(56) - 3(-1) + 5(-7) = 280 + 3 - 35 = 248$$
+            </div>
+            <p class="respuesta">$\det(A) = 248$</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej5-t">
+          <h3 class="ejercicio__titulo" id="ej5-t">Ejercicio 5: un 4×4 aprovechando los ceros</h3>
+          <p>Calcula el determinante de $A = \begin{pmatrix} 2 & -3 & -1 & 4 \\ 0 & -2 & 0 & 0 \\ 3 & 7 & -1 & 2 \\ 4 & 1 & -3 & 8 \end{pmatrix}$.</p>
+          <p class="ejercicio__fuente">Ejercicio 7 de la práctica de los apuntes.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Elegir la fila 2: tiene tres ceros</span>
+              <p>Solo queda el término de $a_{22} = -2$, con signo $(-1)^{2+2} = +1$.</p>
+              $$\det(A) = (-2) \cdot (+1) \cdot \begin{vmatrix} 2 & -1 & 4 \\ 3 & -1 & 2 \\ 4 & -3 & 8 \end{vmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. El menor por Sarrus (se tapó la fila 2 y la columna 2)</span>
+              $$\begin{vmatrix} 2 & -1 & 4 \\ 3 & -1 & 2 \\ 4 & -3 & 8 \end{vmatrix} = [-16 - 8 - 36] - [-16 - 12 - 24] = -60 - (-52) = -8$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Multiplicar</span>
+              $$\det(A) = (-2)(+1)(-8) = 16$$
+            </div>
+            <p class="respuesta">$\det(A) = 16$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno el menor se copió con un 1 en lugar de −1 (por eso salía 80). El menor correcto vale −8, y det(A) = 16.</p>
+          </details>
+        </article>
+
+        <h3 id="propiedades">Propiedades útiles de los determinantes</h3>
+        <ol class="receta">
+          <li>Si una fila (o columna) es toda de ceros, $\det = 0$.</li>
+          <li>Si dos filas son iguales o proporcionales, $\det = 0$.</li>
+          <li>Si intercambias dos filas, el determinante <strong>cambia de signo</strong>.</li>
+          <li>Si multiplicas una fila por $k$, el determinante queda multiplicado por $k$.</li>
+          <li>Sumar a una fila un múltiplo de otra <strong>no cambia</strong> el determinante.</li>
+          <li>En una matriz triangular o diagonal, el determinante es el producto de la diagonal.</li>
+          <li>$\det(A^{T}) = \det(A)$ y $\det(A \cdot B) = \det(A) \cdot \det(B)$.</li>
+        </ol>
+        <p>Las propiedades 3, 5 y 6 permiten calcular determinantes grandes <strong>escalonando</strong>: haces ceros debajo de la diagonal, multiplicas la diagonal y corriges el signo si intercambiaste filas.</p>
+
+        <h3 id="rango">Rango de una matriz</h3>
+        <p>El <strong>rango</strong> es el número de filas que no quedan llenas de ceros después de escalonar la matriz. Dice cuántas filas "aportan información de verdad".</p>
+
+        <article class="ejercicio" aria-labelledby="ej6-t">
+          <h3 class="ejercicio__titulo" id="ej6-t">Ejercicio 6: calcular el rango</h3>
+          <p>Halla el rango de $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 6 \\ 1 & 0 & 1 \end{pmatrix}$.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Ceros debajo del primer pivote</span>
+              $$\begin{array}{l} F_2 \leftarrow F_2 - 2F_1 \\ F_3 \leftarrow F_3 - F_1 \end{array} \quad\Longrightarrow\quad \begin{pmatrix} 1 & 2 & 3 \\ 0 & 0 & 0 \\ 0 & -2 & -2 \end{pmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Llevar la fila de ceros abajo</span>
+              $$F_2 \leftrightarrow F_3 \quad\Longrightarrow\quad \begin{pmatrix} 1 & 2 & 3 \\ 0 & -2 & -2 \\ 0 & 0 & 0 \end{pmatrix}$$
+            </div>
+            <p class="respuesta">Rango $= 2$ (la fila 2 era el doble de la fila 1)</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 4.3 LU ================= -->
+      <section id="lu">
+        <h2 data-corto="4.3 Descomposición LU">4.3 Descomposición LU</h2>
+        <div class="idea">
+          <p><strong>¿Para qué sirve?</strong> Separa la matriz en dos piezas fáciles: $A = L \cdot U$. $L$ es triangular inferior (<em>lower</em>) y $U$ es triangular superior (<em>upper</em>). Con esas piezas, un sistema $Ax = b$ se resuelve con dos sustituciones muy rápidas, y si cambia $b$ no hay que repetir la eliminación.</p>
+        </div>
+        <ol class="receta">
+          <li>Escalona $A$ como en Gauss (sin intercambiar filas). Lo que queda es $U$.</li>
+          <li>Cada multiplicador $m$ de una operación $F_i \leftarrow F_i - m\,F_k$ se guarda en $L$, en la posición $(i, k)$. La diagonal de $L$ lleva unos.</li>
+          <li>Resuelve $L \cdot c = b$ de arriba hacia abajo.</li>
+          <li>Resuelve $U \cdot x = c$ de abajo hacia arriba.</li>
+        </ol>
+
+        <article class="ejercicio" aria-labelledby="ej7-t">
+          <h3 class="ejercicio__titulo" id="ej7-t">Ejercicio 7: sistema por factorización LU</h3>
+          <p>Resuelve $\begin{cases} x + 4y - 2z = 3 \\ 3x - 2y + 5z = 14 \\ 2x + 3y + z = 11 \end{cases}$</p>
+          <p class="ejercicio__fuente">De los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Columna 1: multiplicadores $3$ y $2$</span>
+              $$\begin{array}{l} F_2 \leftarrow F_2 - 3F_1 \\ F_3 \leftarrow F_3 - 2F_1 \end{array} \quad\Longrightarrow\quad \begin{pmatrix} 1 & 4 & -2 \\ 0 & -14 & 11 \\ 0 & -5 & 5 \end{pmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Columna 2: multiplicador $\frac{-5}{-14} = \frac{5}{14}$</span>
+              $$F_3 \leftarrow F_3 - \frac{5}{14}F_2: \quad 5 - \frac{5}{14} \cdot 11 = \frac{70 - 55}{14} = \frac{15}{14}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Armar $L$ y $U$</span>
+              $$L = \begin{pmatrix} 1 & 0 & 0 \\ 3 & 1 & 0 \\ 2 & \frac{5}{14} & 1 \end{pmatrix} \qquad U = \begin{pmatrix} 1 & 4 & -2 \\ 0 & -14 & 11 \\ 0 & 0 & \frac{15}{14} \end{pmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. $L \cdot c = b$, de arriba hacia abajo</span>
+              $$\begin{array}{l} c_1 = 3 \\[4pt] 3(3) + c_2 = 14 \ \Rightarrow\ c_2 = 5 \\[4pt] 2(3) + \frac{5}{14}(5) + c_3 = 11 \ \Rightarrow\ c_3 = 11 - 6 - \frac{25}{14} = \frac{45}{14} \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 5. $U \cdot x = c$, de abajo hacia arriba</span>
+              $$\begin{array}{l} \frac{15}{14}z = \frac{45}{14} \ \Rightarrow\ z = 3 \\[4pt] -14y + 11(3) = 5 \ \Rightarrow\ -14y = -28 \ \Rightarrow\ y = 2 \\[4pt] x + 4(2) - 2(3) = 3 \ \Rightarrow\ x = 1 \end{array}$$
+            </div>
+            <p class="respuesta">$x = 1,\ y = 2,\ z = 3$</p>
+          </details>
+        </article>
+      </section>
+
+      <!-- ================= 4.4 Inversa ================= -->
+      <section id="inversa">
+        <h2 data-corto="4.4 Matriz inversa">4.4 Matriz inversa</h2>
+        <div class="idea">
+          <p><strong>¿Qué es?</strong> La inversa $A^{-1}$ es la matriz que cumple $A \cdot A^{-1} = I$, como $\frac{1}{5}$ es el inverso de 5. Solo existe si $\det(A) \neq 0$. Con ella, el sistema $Ax = b$ se resuelve como $x = A^{-1}b$.</p>
+        </div>
+
+        <h3 id="inversa-adjunta">Método de la adjunta</h3>
+        <div class="formula">
+          <p class="formula__nombre">Inversa por la adjunta</p>
+          $$A^{-1} = \frac{1}{\det(A)} \cdot \operatorname{adj}(A), \qquad \operatorname{adj}(A) = (\text{matriz de cofactores})^{T}$$
+          <p class="formula__nombre">Atajo para 2×2</p>
+          $$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$
+        </div>
+
+        <article class="ejercicio" aria-labelledby="ej8-t">
+          <h3 class="ejercicio__titulo" id="ej8-t">Ejercicio 8: inversa de una 2×2</h3>
+          <p>Calcula $A^{-1}$ si $A = \begin{pmatrix} 1 & -2 \\ 2 & 3 \end{pmatrix}$.</p>
+          <p class="ejercicio__fuente">Práctica de los apuntes de clase.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Determinante</span>
+              $$\det(A) = (1)(3) - (-2)(2) = 3 + 4 = 7 \neq 0$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Cambiar de lugar la diagonal y de signo los otros dos</span>
+              $$A^{-1} = \frac{1}{7}\begin{pmatrix} 3 & 2 \\ -2 & 1 \end{pmatrix} = \begin{pmatrix} \frac{3}{7} & \frac{2}{7} \\ -\frac{2}{7} & \frac{1}{7} \end{pmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Comprobación</span>
+              $$A \cdot A^{-1} = \frac{1}{7}\begin{pmatrix} 3 + 4 & 2 - 2 \\ 6 - 6 & 4 + 3 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \ \checkmark$$
+            </div>
+            <p class="respuesta">$A^{-1} = \begin{pmatrix} \frac{3}{7} & \frac{2}{7} \\ -\frac{2}{7} & \frac{1}{7} \end{pmatrix}$</p>
+            <p class="nota-mano nota-mano--naranja">En el cuaderno salió det A = −1 por el signo: (−2)(2) = −4, y 3 − (−4) = 7. Y en la adjunta, el 2 de abajo debe ir con signo: −2.</p>
+          </details>
+        </article>
+
+        <article class="ejercicio" aria-labelledby="ej9-t">
+          <h3 class="ejercicio__titulo" id="ej9-t">Ejercicio 9: inversa de una 3×3 por la adjunta</h3>
+          <p>Calcula $A^{-1}$ si $A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}$.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Determinante (Sarrus)</span>
+              $$\det(A) = (0 + 40 + 0) - (15 + 24 + 0) = 40 - 39 = 1$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Los 9 cofactores (signos de tablero de ajedrez)</span>
+              $$\begin{array}{lll} C_{11} = +(0 - 24) = -24 & C_{12} = -(0 - 20) = 20 & C_{13} = +(0 - 5) = -5 \\[6pt] C_{21} = -(0 - 18) = 18 & C_{22} = +(0 - 15) = -15 & C_{23} = -(6 - 10) = 4 \\[6pt] C_{31} = +(8 - 3) = 5 & C_{32} = -(4 - 0) = -4 & C_{33} = +(1 - 0) = 1 \end{array}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Adjunta = transpuesta de los cofactores</span>
+              $$\operatorname{adj}(A) = \begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix}$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 4. Dividir entre $\det(A) = 1$</span>
+              $$A^{-1} = \frac{1}{1}\operatorname{adj}(A) = \begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix}$$
+            </div>
+            <p class="respuesta">$A^{-1} = \begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix}$</p>
+          </details>
+        </article>
+
+        <h3 id="inversa-gj">Método de Gauss-Jordan</h3>
+        <p>Se escribe $[A \mid I]$ y se aplica Gauss-Jordan hasta que la izquierda se convierta en $I$. Lo que queda a la derecha es la inversa: $[A \mid I] \longrightarrow [I \mid A^{-1}]$.</p>
+
+        <article class="ejercicio" aria-labelledby="ej10-t">
+          <h3 class="ejercicio__titulo" id="ej10-t">Ejercicio 10: inversa por Gauss-Jordan</h3>
+          <p>Calcula la inversa de $A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$.</p>
+          <details>
+            <summary>Ver solución paso a paso</summary>
+            <div class="paso"><span class="paso__n">Paso 1. Matriz aumentada</span>
+              $$\left(\begin{array}{cc|cc} 2 & 1 & 1 & 0 \\ 5 & 3 & 0 & 1 \end{array}\right)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 2. Pivote 1 en la columna 1 y cero debajo</span>
+              $$\begin{array}{l} F_1 \leftarrow \frac{1}{2}F_1 \\ F_2 \leftarrow F_2 - 5F_1 \end{array} \quad\Longrightarrow\quad \left(\begin{array}{cc|cc} 1 & \frac{1}{2} & \frac{1}{2} & 0 \\ 0 & \frac{1}{2} & -\frac{5}{2} & 1 \end{array}\right)$$
+            </div>
+            <div class="paso"><span class="paso__n">Paso 3. Pivote 1 en la columna 2 y cero arriba</span>
+              $$\begin{array}{l} F_2 \leftarrow 2F_2 \\ F_1 \leftarrow F_1 - \frac{1}{2}F_2 \end{array} \quad\Longrightarrow\quad \left(\begin{array}{cc|cc} 1 & 0 & 3 & -1 \\ 0 & 1 & -5 & 2 \end{array}\right)$$
+            </div>
+            <p class="respuesta">$A^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$</p>
+          </details>
+        </article>
+
+        <aside class="ojo" aria-label="Errores comunes con matrices">
+          <p class="ojo__titulo">¡Ojo!</p>
+          <ul>
+            <li>$A \cdot B$ casi nunca es igual a $B \cdot A$: respeta el orden.</li>
+            <li>En los cofactores no olvides el signo del tablero de ajedrez $(-1)^{i+j}$.</li>
+            <li>La adjunta es la <strong>transpuesta</strong> de la matriz de cofactores: es fácil olvidar transponer.</li>
+            <li>Comprueba siempre: $A \cdot A^{-1}$ tiene que dar la identidad, y $L \cdot U$ tiene que dar $A$.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- ================= Calculadora ================= -->
+      <section id="calculadora">
+        <h2 data-corto="Calculadora">Calculadora de matrices</h2>
+        <p>Escribe la matriz $A$ (puedes usar fracciones como <code>3/4</code> o decimales como <code>0,5</code>), elige qué quieres calcular y mira cada paso con fracciones exactas.</p>
+
+        <div class="calc">
+          <div class="pestanas" role="tablist" aria-label="Qué calcular">
+            <button type="button" role="tab" id="tab-op" aria-controls="panel-op" aria-selected="true">Operaciones</button>
+            <button type="button" role="tab" id="tab-det" aria-controls="panel-det" aria-selected="false">Determinante y rango</button>
+            <button type="button" role="tab" id="tab-lu" aria-controls="panel-lu" aria-selected="false">LU</button>
+            <button type="button" role="tab" id="tab-inv" aria-controls="panel-inv" aria-selected="false">Inversa</button>
+          </div>
+
+          <form id="mat-form">
+            <div class="matriz-opciones">
+              <div class="campo campo--corto">
+                <label for="ma-f">Filas de A</label>
+                <select id="ma-f"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+              </div>
+              <div class="campo campo--corto">
+                <label for="ma-c">Columnas de A</label>
+                <select id="ma-c"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+              </div>
+            </div>
+            <p class="calc__ayuda">Matriz $A$:</p>
+            <div class="matriz-caja" id="ma-matriz"></div>
+
+            <div role="tabpanel" id="panel-op" aria-labelledby="tab-op">
+              <div class="matriz-opciones">
+                <div class="campo">
+                  <label for="mo-op">Operación</label>
+                  <select id="mo-op">
+                    <option value="suma">A + B</option>
+                    <option value="resta">A − B</option>
+                    <option value="producto">A · B</option>
+                    <option value="escalar">k · A</option>
+                    <option value="transpuesta">Transpuesta de A</option>
+                  </select>
+                </div>
+                <div class="campo campo--corto" id="mo-k-campo" hidden>
+                  <label for="mo-k">Número k</label>
+                  <input id="mo-k" inputmode="decimal" value="3" autocomplete="off" spellcheck="false">
+                </div>
+              </div>
+              <div id="mo-b">
+                <div class="matriz-opciones">
+                  <div class="campo campo--corto">
+                    <label for="mb-f">Filas de B</label>
+                    <select id="mb-f"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+                  </div>
+                  <div class="campo campo--corto">
+                    <label for="mb-c">Columnas de B</label>
+                    <select id="mb-c"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+                  </div>
+                </div>
+                <p class="calc__ayuda">Matriz $B$:</p>
+                <div class="matriz-caja" id="mb-matriz"></div>
+              </div>
+            </div>
+            <div role="tabpanel" id="panel-det" aria-labelledby="tab-det" hidden>
+              <p class="calc__ayuda">2×2 con la fórmula, 3×3 con Sarrus y cofactores, 4×4 por cofactores en la fila o columna con más ceros. El rango se calcula escalonando.</p>
+            </div>
+            <div role="tabpanel" id="panel-lu" aria-labelledby="tab-lu" hidden>
+              <p class="calc__ayuda">Escalona A sin intercambiar filas y guarda los multiplicadores en L.</p>
+              <label class="casilla"><input type="checkbox" id="lu-resolver"> Resolver también el sistema $A x = b$</label>
+              <div id="lu-b-caja" hidden>
+                <p class="calc__ayuda">Vector $b$ (los resultados del sistema):</p>
+                <div class="matriz-caja" id="lu-b"></div>
+              </div>
+            </div>
+            <div role="tabpanel" id="panel-inv" aria-labelledby="tab-inv" hidden>
+              <div class="campo">
+                <label for="inv-metodo">Método</label>
+                <select id="inv-metodo">
+                  <option value="gj">Gauss-Jordan [A | I]</option>
+                  <option value="adj">Adjunta y determinante</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="ejemplos">
+              <span>Cargar ejemplo:</span>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="producto">Producto (Ej. 2)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="sarrus">Sarrus (Ej. 4)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="cuatro">4×4 (Ej. 5)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="rango">Rango (Ej. 6)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="lu">LU (Ej. 7)</button>
+              <button type="button" class="boton boton--claro boton--chico" data-ejemplo="inversa">Inversa (Ej. 9)</button>
+            </div>
+            <p><button class="boton" type="submit">Calcular</button></p>
+          </form>
+          <div class="calc__resultado" id="mat-salida" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ================= Mini-quiz ================= -->
+      <section id="quiz">
+        <h2 data-corto="Mini-quiz">Mini-quiz: ¿cuánto aprendiste?</h2>
+        <p>Son 8 preguntas. Al elegir una respuesta verás al instante si es correcta y por qué.</p>
+        <div class="quiz" data-quiz="tema4"></div>
+      </section>
+
+      <nav class="nav-temas" aria-label="Navegación entre temas">
+        <a href="tema-3-sistemas.html">Tema 3: Sistemas de ecuaciones</a>
+        <a href="tema-5-interpolacion.html">Tema 5: Interpolación</a>
+      </nav>
+    </main>
+  </div>
+
+  <footer class="pie">
+    <div class="pie__fila">
+      <p>Álgebra II, Unifranz. Trabajo grupal del 2do semestre de Ingeniería de Sistemas, 2026.</p>
+      <p>Hecho con HTML, CSS y JavaScript. Fórmulas con <a href="https://katex.org" rel="noopener">KaTeX</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
